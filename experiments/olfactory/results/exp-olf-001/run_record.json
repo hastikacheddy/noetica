@@ -1,0 +1,93 @@
+{
+  "config": {
+    "data": {
+      "concentration": "high",
+      "descriptor_missing_as_zero": true,
+      "drop_molecules_never_detected": true,
+      "exclude_replicates": true,
+      "manifest": "datasets/manifests/keller2016-psychophysics.yaml",
+      "raw_root": "datasets/raw",
+      "scales_require_detection": true,
+      "smiles_source": "pubchem-pug-rest",
+      "target_level": "population_mean"
+    },
+    "encoder": {
+      "n_bits": 2048,
+      "name": "morgan",
+      "radius": 2
+    },
+    "evaluation": {
+      "bootstrap": {
+        "alpha": 0.05,
+        "n_boot": 1000,
+        "resample_unit": "molecule"
+      },
+      "noise_ceiling": "replicate_population_mean_pearson",
+      "primary_metric": "mean_columnwise_pearson",
+      "secondary_metrics": [
+        "per_target_pearson",
+        "mse"
+      ]
+    },
+    "experiment": "exp-olf-001-molecular-to-perceptual-baseline",
+    "models": [
+      {
+        "name": "mean-baseline"
+      },
+      {
+        "alphas": [
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0
+        ],
+        "name": "ridge"
+      }
+    ],
+    "n_boot_used": 1000,
+    "seed": 20261119,
+    "split": {
+      "group_by": "molecule",
+      "n_splits": 5,
+      "shuffle_groups": true,
+      "strategy": "group_kfold"
+    },
+    "tracking": {
+      "mlflow": false
+    }
+  },
+  "config_hash": "97cf0228a95f7fef",
+  "experiment": "exp-olf-001-molecular-to-perceptual-baseline",
+  "git_commit": "798a7339a5ddc96fa5382b53a4097e3df147ea14",
+  "git_dirty": false,
+  "metrics": {
+    "mean-baseline_mean_r": NaN,
+    "mean-baseline_mean_r_ci_high": NaN,
+    "mean-baseline_mean_r_ci_low": NaN,
+    "mean-baseline_mse": 40.64055958765326,
+    "mean-baseline_mse_ci_high": 43.54553123696963,
+    "mean-baseline_mse_ci_low": 37.88195227514349,
+    "n_molecules": 480.0,
+    "retest_mean_r": 0.6163809860567099,
+    "ridge_mean_r": 0.3798191354794998,
+    "ridge_mean_r_ci_high": 0.41565331481857315,
+    "ridge_mean_r_ci_low": 0.3375689967710938,
+    "ridge_mse": 35.183117386219386,
+    "ridge_mse_ci_high": 37.865825544257724,
+    "ridge_mse_ci_low": 32.74531583421356
+  },
+  "notes": "manifest sha256 verified; smiles cache datasets\\processed\\keller2016\\cid_smiles.csv; ridge fold alphas [1000.0, 1000.0, 1000.0, 1000.0, 1000.0]",
+  "packages": {
+    "noetica": "0.1.0.dev0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "rdkit": "2026.9.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "seed": 20261119,
+  "started_at": "2026-11-19T14:33:02+00:00"
+}
