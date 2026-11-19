@@ -16,9 +16,9 @@ Status key: ✅ done · 🔄 in progress · ⬜ planned
 
 - 🔄 Audit public olfactory datasets: licence, access, provenance, overlap and duplicate molecules (Keller 2016 ✅ approved; others pending)
 - 🔄 Pin approved datasets with checksummed manifests (Keller 2016 ✅)
-- 🔄 Molecular representations: Morgan fingerprints ✅; descriptors (RDKit) and graph representations (PyG) where justified ⬜
+- 🔄 Molecular representations: Morgan fingerprints ✅; RDKit descriptors ✅ (EXP-OLF-002); graph representations (PyG) where justified ⬜
 - ⬜ Perceptual representations: descriptor spaces and population vs individual targets
-- 🔄 Baseline experiments (RQ1) with molecule-grouped CV, bootstrap CIs and noise ceilings (EXP-OLF-001 ✅; follow-ups 001b ✅, 001c ✅)
+- 🔄 Baseline experiments (RQ1) with molecule-grouped CV, bootstrap CIs and noise ceilings (EXP-OLF-001 ✅; follow-ups 001b ✅, 001c ✅; EXP-OLF-002 descriptors ✅)
 - ⬜ MLflow experiment tracking
 
 **Milestone M2:** a reproducible RQ1 baseline report, null results included.

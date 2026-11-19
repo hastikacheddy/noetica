@@ -94,3 +94,43 @@ declared in commit `d0e6f97` before the run, with reporting rules fixed in advan
 - **Caveat:** CI overlap is a conservative test. A paired bootstrap of the
   difference on the same molecules would be more sensitive. It was not part
   of the declared rule, so it has not been computed here.
+
+## EXP-OLF-002 · RDKit descriptors as input
+
+**Status: COMPLETE.** Results: [`results/exp-olf-002/results.md`](results/exp-olf-002/results.md).
+Config: [`configs/experiments/olfactory_descriptors.yaml`](../../configs/experiments/olfactory_descriptors.yaml),
+declared in commit `753d6bb` before the run, with reporting rules fixed in advance.
+
+- **Change:** the input is 209 RDKit 2-D descriptors instead of 2048 Morgan
+  bits. Eight BCUT2D descriptors were dropped because they are non-finite for
+  some molecules, and a signed log1p was applied to every descriptor. The α
+  grid is 10⁻² … 10⁶ (shared α). Data, split, seed and evaluation are
+  unchanged.
+- **Outcome:** mean r is 0.390 [0.355, 0.422], against 0.380 [0.338, 0.416]
+  for fingerprints. MSE is 33.6 [31.3, 36.1] against 35.2 [32.7, 37.9]. The
+  chosen α is 316 in every fold, inside the grid.
+- **Verdict, under the pre-stated rule:** no detectable difference overall,
+  because the confidence intervals overlap.
+
+### Per-target observations (exploratory: 23 comparisons, no correction)
+
+- **Different targets favour different inputs.** Descriptors give the higher
+  r on 15 of 23 targets.
+- **Intensity** is the only target where the two 95% CIs do not overlap:
+  r rises from 0.163 [0.077, 0.246] with fingerprints to 0.358
+  [0.276, 0.437] with descriptors. Intensity may depend on physical
+  properties that descriptors encode directly. That is a hypothesis and has
+  not been tested here.
+- **GARLIC, FISH and DECAYED** have higher point estimates with descriptors,
+  but their CIs overlap. The source study reported that the number of sulfur
+  atoms correlates with these three descriptors
+  ([Keller & Vosshall, 2016](https://doi.org/10.1186/s12868-016-0287-2)),
+  which descriptors capture explicitly.
+- **EDIBLE, GRASS, BAKERY, SWEET and FRUIT** have higher point estimates with
+  fingerprints, again with overlapping CIs.
+- **WARM, WOOD, SWEATY and FLOWER** reach model r above their test–retest
+  estimates. This is further evidence that the 40-pair noise ceiling is
+  unreliable (limitation 3 of EXP-OLF-001).
+- **Possible follow-up:** the two inputs look complementary. A combined
+  fingerprint + descriptor input would be a natural next run, which would
+  need a new declaration.
