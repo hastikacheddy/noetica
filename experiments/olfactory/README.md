@@ -29,10 +29,10 @@ Exact values and intervals are in the generated results file.
 
 ### Limitations and caveats (read before citing)
 
-1. **α at the grid edge.** Every fold chose the largest pre-registered α
-   (1000), so the regularisation optimum likely lies outside the grid. A
-   wider grid has to be a declared follow-up run (EXP-OLF-001b), not a quiet
-   edit to this one.
+1. **α at the grid edge — resolved by EXP-OLF-001b.** Every fold chose the
+   largest pre-registered α (1000). The declared follow-up below widened the
+   grid to 10⁶. α = 1000 was again chosen in every fold, now as an interior
+   point, so the original result was not an artefact of the grid edge.
 2. **Intensity target is confounded.** Each molecule's dilutions were chosen
    individually, so "higher concentration" is not a fixed physical level.
    This *may* explain the low intensity accuracy. That is a hypothesis and
@@ -50,6 +50,20 @@ Exact values and intervals are in the generated results file.
 
 ## EXP-OLF-001b · Widened regularisation grid
 
-**Status: PLANNED.** Same as EXP-OLF-001, but with α ∈ {10⁰ … 10⁶} (log-spaced)
-to address limitation 1. It will be reported as a follow-up and kept separate
-from the pre-registered result.
+**Status: COMPLETE (post-hoc follow-up).** Results: [`results/exp-olf-001b/results.md`](results/exp-olf-001b/results.md).
+Config: [`configs/experiments/olfactory_baseline_wide_alpha.yaml`](../../configs/experiments/olfactory_baseline_wide_alpha.yaml),
+declared in commit `138420b` before the run.
+
+- **Change:** the only difference from EXP-OLF-001 is the ridge α grid,
+  widened from {0.1 … 1000} (5 values) to 10⁰ … 10⁶ (13 half-decade steps).
+- **Outcome:** every fold again chose α = 1000. That value is now bracketed
+  by 316 and 3,162 rather than sitting at the edge. Because the same α was
+  chosen, every metric is identical to EXP-OLF-001: mean r 0.380
+  [0.338, 0.416], MSE 35.2 [32.7, 37.9].
+- **Conclusion:** EXP-OLF-001 stands as reported. The ridge baseline was not
+  under-regularised by the grid choice.
+- **Remaining caveats:**
+  - The optimum is only resolved to half-decade precision.
+  - `RidgeCV` selects one α shared by all 23 targets. Per-target α
+    (`alpha_per_target=True`) has not been tried, and some targets may
+    prefer different regularisation.

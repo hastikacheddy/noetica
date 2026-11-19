@@ -18,7 +18,7 @@ Status key: ✅ done · 🔄 in progress · ⬜ planned
 - 🔄 Pin approved datasets with checksummed manifests (Keller 2016 ✅)
 - 🔄 Molecular representations: Morgan fingerprints ✅; descriptors (RDKit) and graph representations (PyG) where justified ⬜
 - ⬜ Perceptual representations: descriptor spaces and population vs individual targets
-- 🔄 Baseline experiments (RQ1) with molecule-grouped CV, bootstrap CIs and noise ceilings (EXP-OLF-001 ✅; EXP-OLF-001b planned)
+- 🔄 Baseline experiments (RQ1) with molecule-grouped CV, bootstrap CIs and noise ceilings (EXP-OLF-001 ✅; EXP-OLF-001b ✅)
 - ⬜ MLflow experiment tracking
 
 **Milestone M2:** a reproducible RQ1 baseline report, null results included.
