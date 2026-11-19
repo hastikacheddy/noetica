@@ -1,0 +1,47 @@
+name: Experiment / dataset proposal
+description: Pre-register a computational experiment or propose a dataset.
+labels: ["experiment"]
+body:
+  - type: input
+    id: rq
+    attributes:
+      label: Research question(s)
+      placeholder: e.g. RQ1
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and success criteria (fixed before running)
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data and manifest
+      description: Link the manifest under datasets/manifests/ or describe the dataset to audit.
+    validations:
+      required: true
+  - type: textarea
+    id: split
+    attributes:
+      label: Split strategy and leakage controls
+      description: What is the unit of generalisation (molecule, subject, session)?
+    validations:
+      required: true
+  - type: textarea
+    id: baselines
+    attributes:
+      label: Baselines
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Metrics and uncertainty estimation
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Known limitations and risks

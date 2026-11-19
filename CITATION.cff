@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: >-
+  If you use NOETICA software, documentation or derived analyses, please cite
+  it using the metadata below. Please also cite the original datasets and
+  papers listed in docs/literature-review.md that your work depends on.
+title: "NOETICA: Learning Shared Representations of Human Sensory Experience"
+abstract: >-
+  NOETICA is an exploratory computational research programme investigating
+  whether sensory experiences can be represented, compared, transmitted and
+  ultimately reconstructed through learned representations. It is a research
+  toolkit, not a functional neural communication technology.
+type: software
+authors:
+  - name: "NOETICA contributors"
+version: 0.1.0.dev0
+date-released: "2026-11-19"
+license: MIT
+keywords:
+  - computational neuroscience
+  - olfaction
+  - sensory representation learning
+  - neural encoding and decoding
+  - neurosecurity

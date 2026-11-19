@@ -1,0 +1,42 @@
+# Roadmap
+
+Status key: ✅ done · 🔄 in progress · ⬜ planned
+
+## Phase 1 — Foundations (current)
+
+- ✅ Repository initialisation, governance and CI
+- ✅ Research vision, agenda, scientific foundations
+- ✅ Literature review structure with machine-verified citations
+- ✅ Data provenance standard and manifest validation
+- ✅ Package skeleton: representations, encoders, decoders, alignment, neural models, communication, security, evaluation
+- ✅ Unit and integration tests (synthetic data only)
+- ⬜ Systematic literature-search protocol (see review gaps)
+
+## Phase 2 — Olfactory data and baselines
+
+- ⬜ Audit public olfactory datasets: licence, access, provenance, overlap and duplicate molecules
+- ⬜ Pin approved datasets with checksummed manifests
+- ⬜ Molecular representations: fingerprints and descriptors (RDKit); graph representations (PyG) where justified
+- ⬜ Perceptual representations: descriptor spaces and population vs individual targets
+- ⬜ Baseline experiments (RQ1) with molecule-grouped CV, bootstrap CIs and noise ceilings
+- ⬜ MLflow experiment tracking
+
+**Milestone M2:** a reproducible RQ1 baseline report, null results included.
+
+## Phase 3 — Multimodal learning, neural prediction, uncertainty
+
+- ⬜ Multimodal representation learning (structure + perception)
+- ⬜ Neural response prediction (RQ2), only if a suitable dataset is found in Phase 2
+- ⬜ Cross-subject generalisation (RQ3)
+- ⬜ Calibrated uncertainty (RQ4); adversarial robustness (threat T4)
+
+## Phase 4 — Cross-modal and communication simulations
+
+- ⬜ Cross-modal transfer tests: gustatory, somatosensory, thermal (RQ6)
+- ⬜ Compression and channel simulations of sensory codes (RQ5, RQ7)
+- ⬜ Reproducible manuscripts in `papers/manuscripts/`
+
+## Out of scope at every phase without ethics approval and clinical partners
+
+- Any human neural recording or stimulation
+- Any device integration

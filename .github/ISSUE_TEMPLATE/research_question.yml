@@ -1,0 +1,44 @@
+name: Research question
+description: Propose or refine a scientific question for NOETICA.
+labels: ["research-question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: One precise, answerable question.
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Falsifiable hypothesis
+      description: What result would show the hypothesis is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Existing evidence
+      description: Cite by DOI. Mark each source as demonstrated (data) or proposed (theory or extrapolation).
+    validations:
+      required: true
+  - type: dropdown
+    id: modality
+    attributes:
+      label: Modality
+      options: [olfactory, gustatory, somatosensory, thermal, neural, cross-modal, other]
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data required
+      description: Which datasets? Are they public? Do they include human-subject data?
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This question can be addressed computationally, without any neural stimulation or new human experiments.
+          required: true

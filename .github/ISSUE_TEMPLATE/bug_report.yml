@@ -1,0 +1,39 @@
+name: Bug report
+description: Report incorrect behaviour in the noetica package or tooling.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code using synthetic data only. Never paste human-subject data.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: noetica version / commit
+  - type: input
+    id: env
+    attributes:
+      label: Python version and OS
+  - type: dropdown
+    id: scientific
+    attributes:
+      label: Could this bug have affected scientific results?
+      options: ["No", "Possibly", "Yes"]
+    validations:
+      required: true

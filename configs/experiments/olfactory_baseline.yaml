@@ -1,0 +1,26 @@
+# EXP-OLF-001 - status: PLANNED (no runner implemented yet; Phase 2)
+experiment: exp-olf-001-molecular-to-perceptual-baseline
+seed: 20261119
+data:
+  manifest: datasets/manifests/keller2016-psychophysics.yaml
+  target_level: population_mean   # population_mean | individual
+encoder:
+  name: morgan
+  radius: 2
+  n_bits: 2048
+split:
+  strategy: group_kfold
+  group_by: molecule
+  n_splits: 5
+models:
+  - name: mean-baseline
+  - name: ridge
+    alphas: [0.1, 1.0, 10.0, 100.0, 1000.0]
+evaluation:
+  primary_metric: mean_columnwise_pearson
+  bootstrap:
+    n_boot: 1000
+    alpha: 0.05
+    resample_unit: molecule
+tracking:
+  mlflow: false

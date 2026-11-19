@@ -1,0 +1,20 @@
+# Copy to <name>-<version>.yaml and fill in. See datasets/provenance/README.md.
+name: example-dataset
+version: "YYYY-MM-DD or upstream version"
+modality: olfactory          # olfactory | gustatory | somatosensory | thermal | neural | molecular | multimodal
+origin: measured             # measured | derived | predicted | synthetic
+description: >-
+  What was measured, in whom (n, population), with what protocol.
+source_url: https://doi.org/10.xxxx/xxxxx
+citation_doi: 10.xxxx/xxxxx  # required when origin is measured
+license: CC-BY-4.0           # SPDX id, or "UNVERIFIED ..." while audit pending
+access: public               # public | registered | restricted
+contains_human_data: true
+ethics_reference: >-
+  Approval ID or the ethics statement of the source publication.
+retrieved_at: null
+audit_status: pending        # pending | in_progress | approved | rejected
+files: []                    # [{path: ..., sha256: ..., description: ...}]
+known_limitations:
+  - Describe at least one known limitation.
+notes: ""

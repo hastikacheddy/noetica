@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Experiment tracking & outputs (never commit raw runs)
+mlruns/
+mlartifacts/
+outputs/
+runs/
+wandb/
+
+# Data: raw and processed data are NEVER committed. Only manifests and
+# provenance records under datasets/manifests and datasets/provenance are.
+datasets/raw/
+datasets/processed/
+datasets/cache/
+*.h5
+*.hdf5
+*.npz
+*.parquet
+*.fif
+*.edf
+*.nii
+*.nii.gz
+
+# Neural / human-subject data safety net
+**/subject_data/
+**/phi/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

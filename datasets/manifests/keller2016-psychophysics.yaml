@@ -1,0 +1,27 @@
+# Candidate dataset for RQ1. NOT YET DOWNLOADED OR AUDITED.
+name: keller2016-psychophysics
+version: "publication-2016"
+modality: olfactory
+origin: measured
+description: >-
+  Human psychophysical ratings of structurally diverse odorant molecules
+  (intensity, pleasantness and semantic descriptors) published with
+  Keller & Vosshall (2016), BMC Neuroscience; source data for the DREAM
+  Olfaction Prediction Challenge (Keller et al., 2017, Science).
+source_url: https://doi.org/10.1186/s12868-016-0287-2
+citation_doi: 10.1186/s12868-016-0287-2
+license: UNVERIFIED - licence of supplementary data to be confirmed in Phase 2 audit
+access: public
+contains_human_data: true
+ethics_reference: >-
+  Per the source publication's ethics declaration; exact approval statement
+  to be transcribed during the Phase 2 audit.
+retrieved_at: null
+audit_status: pending
+files: []
+known_limitations:
+  - Single-site cohort; demographic and cultural representativeness not yet assessed.
+  - Semantic descriptor ratings are vocabulary-dependent.
+  - Individual ratings are noisy; test-retest reliability must be estimated before modelling.
+  - Molecules presented at more than one concentration - split by molecule to avoid leakage.
+notes: Audit tasks tracked in docs/roadmap.md (Phase 2).

@@ -1,0 +1,468 @@
+# NOETICA literature registry
+#
+# Single source of truth for every citation used in docs/literature-review.md.
+# Rules:
+#   * Every entry MUST carry a DOI unless `doi: null` is justified in `note`.
+#   * `evidence` classifies what the paper provides:
+#       experimental  - reports original measured data (animal or human)
+#       clinical      - reports data from human clinical / implanted-device studies
+#       computational - models / analyses of existing data
+#       review        - narrative or systematic review
+#       position      - ethics, policy, or perspective; no new data
+#   * Verification is performed by scripts/verify_literature.py, which checks each DOI
+#     against Crossref, compares titles, and writes verification.json. Never edit that file by hand.
+#
+# Topic keys correspond to the twelve sections of docs/literature-review.md.
+
+references:
+  # 1. Human olfactory neural coding --------------------------------------
+  - key: buck1991
+    topic: olfactory
+    authors: Buck L, Axel R
+    year: 1991
+    title: "A novel multigene family may encode odorant receptors: a molecular basis for odor recognition"
+    venue: Cell
+    doi: 10.1016/0092-8674(91)90418-X
+    evidence: experimental
+  - key: malnic1999
+    topic: olfactory
+    authors: Malnic B, Hirono J, Sato T, Buck LB
+    year: 1999
+    title: Combinatorial receptor codes for odors
+    venue: Cell
+    doi: 10.1016/S0092-8674(00)80581-4
+    evidence: experimental
+  - key: stettler2009
+    topic: olfactory
+    authors: Stettler DD, Axel R
+    year: 2009
+    title: Representations of odor in the piriform cortex
+    venue: Neuron
+    doi: 10.1016/j.neuron.2009.09.005
+    evidence: experimental
+  - key: howard2009
+    topic: olfactory
+    authors: Howard JD, Plailly J, Grueschow M, Haynes JD, Gottfried JA
+    year: 2009
+    title: Odor quality coding and categorization in human posterior piriform cortex
+    venue: Nature Neuroscience
+    doi: 10.1038/nn.2324
+    evidence: experimental
+  - key: gottfried2010
+    topic: olfactory
+    authors: Gottfried JA
+    year: 2010
+    title: Central mechanisms of odour object perception
+    venue: Nature Reviews Neuroscience
+    doi: 10.1038/nrn2883
+    evidence: review
+  - key: bushdid2014
+    topic: olfactory
+    authors: Bushdid C, Magnasco MO, Vosshall LB, Keller A
+    year: 2014
+    title: Humans can discriminate more than 1 trillion olfactory stimuli
+    venue: Science
+    doi: 10.1126/science.1249168
+    evidence: experimental
+    note: Headline estimate is contested; read together with gerkin2015.
+  - key: gerkin2015
+    topic: olfactory
+    authors: Gerkin RC, Castro JB
+    year: 2015
+    title: The number of olfactory stimuli that humans can discriminate is still unknown
+    venue: eLife
+    doi: 10.7554/eLife.08127
+    evidence: computational
+  - key: snitz2013
+    topic: olfactory
+    authors: Snitz K, Yablonka A, Weiss T, Frumin I, Khan RM, Sobel N
+    year: 2013
+    title: Predicting odor perceptual similarity from odor structure
+    venue: PLoS Computational Biology
+    doi: 10.1371/journal.pcbi.1003184
+    evidence: computational
+  - key: keller2016
+    topic: olfactory
+    authors: Keller A, Vosshall LB
+    year: 2016
+    title: Olfactory perception of chemically diverse molecules
+    venue: BMC Neuroscience
+    doi: 10.1186/s12868-016-0287-2
+    evidence: experimental
+    note: Source psychophysics dataset for the DREAM Olfaction Prediction Challenge.
+  - key: keller2017
+    topic: olfactory
+    authors: Keller A, Gerkin RC, Guan Y, et al.
+    year: 2017
+    title: Predicting human olfactory perception from chemical features of odor molecules
+    venue: Science
+    doi: 10.1126/science.aal2014
+    evidence: computational
+  - key: ravia2020
+    topic: olfactory
+    authors: Ravia A, Snitz K, Honigstein D, et al.
+    year: 2020
+    title: A measure of smell enables the creation of olfactory metamers
+    venue: Nature
+    doi: 10.1038/s41586-020-2891-7
+    evidence: experimental
+  - key: lee2023
+    topic: olfactory
+    authors: Lee BK, Mayhew EJ, Sanchez-Lengeling B, et al.
+    year: 2023
+    title: A principal odor map unifies diverse tasks in olfactory perception
+    venue: Science
+    doi: 10.1126/science.ade4401
+    evidence: computational
+    note: Model trained on curated GoodScents/Leffingwell labels; includes prospective human panel validation.
+
+  # 2. Gustatory neural coding --------------------------------------------
+  - key: chandrashekar2006
+    topic: gustatory
+    authors: Chandrashekar J, Hoon MA, Ryba NJP, Zuker CS
+    year: 2006
+    title: The receptors and cells for mammalian taste
+    venue: Nature
+    doi: 10.1038/nature05401
+    evidence: review
+  - key: yarmolinsky2009
+    topic: gustatory
+    authors: Yarmolinsky DA, Zuker CS, Ryba NJP
+    year: 2009
+    title: "Common sense about taste: from mammals to insects"
+    venue: Cell
+    doi: 10.1016/j.cell.2009.10.001
+    evidence: review
+  - key: chen2011
+    topic: gustatory
+    authors: Chen X, Gabitto M, Peng Y, Ryba NJP, Zuker CS
+    year: 2011
+    title: A gustotopic map of taste qualities in the mammalian brain
+    venue: Science
+    doi: 10.1126/science.1204076
+    evidence: experimental
+  - key: peng2015
+    topic: gustatory
+    authors: Peng Y, Gillis-Smith S, Jin H, Tränkner D, Ryba NJP, Zuker CS
+    year: 2015
+    title: Sweet and bitter taste in the brain of awake behaving animals
+    venue: Nature
+    doi: 10.1038/nature15763
+    evidence: experimental
+
+  # 3. Somatosensory (incl. thermal) representation -----------------------
+  - key: johansson2009
+    topic: somatosensory
+    authors: Johansson RS, Flanagan JR
+    year: 2009
+    title: Coding and use of tactile signals from the fingertips in object manipulation tasks
+    venue: Nature Reviews Neuroscience
+    doi: 10.1038/nrn2621
+    evidence: review
+  - key: abraira2013
+    topic: somatosensory
+    authors: Abraira VE, Ginty DD
+    year: 2013
+    title: The sensory neurons of touch
+    venue: Neuron
+    doi: 10.1016/j.neuron.2013.07.051
+    evidence: review
+  - key: caterina1997
+    topic: somatosensory
+    authors: Caterina MJ, Schumacher MA, Tominaga M, Rosen TA, Levine JD, Julius D
+    year: 1997
+    title: "The capsaicin receptor: a heat-activated ion channel in the pain pathway"
+    venue: Nature
+    doi: 10.1038/39807
+    evidence: experimental
+  - key: bautista2007
+    topic: somatosensory
+    authors: Bautista DM, Siemens J, Glazer JM, et al.
+    year: 2007
+    title: The menthol receptor TRPM8 is the principal detector of environmental cold
+    venue: Nature
+    doi: 10.1038/nature05910
+    evidence: experimental
+
+  # 4. Multisensory integration -------------------------------------------
+  - key: ernst2002
+    topic: multisensory
+    authors: Ernst MO, Banks MS
+    year: 2002
+    title: Humans integrate visual and haptic information in a statistically optimal fashion
+    venue: Nature
+    doi: 10.1038/415429a
+    evidence: experimental
+  - key: stein2008
+    topic: multisensory
+    authors: Stein BE, Stanford TR
+    year: 2008
+    title: "Multisensory integration: current issues from the perspective of the single neuron"
+    venue: Nature Reviews Neuroscience
+    doi: 10.1038/nrn2331
+    evidence: review
+  - key: spence2015
+    topic: multisensory
+    authors: Spence C
+    year: 2015
+    title: Multisensory flavor perception
+    venue: Cell
+    doi: 10.1016/j.cell.2015.03.007
+    evidence: review
+
+  # 5. Neural population representations ----------------------------------
+  - key: georgopoulos1986
+    topic: population
+    authors: Georgopoulos AP, Schwartz AB, Kettner RE
+    year: 1986
+    title: Neuronal population coding of movement direction
+    venue: Science
+    doi: 10.1126/science.3749885
+    evidence: experimental
+  - key: averbeck2006
+    topic: population
+    authors: Averbeck BB, Latham PE, Pouget A
+    year: 2006
+    title: Neural correlations, population coding and computation
+    venue: Nature Reviews Neuroscience
+    doi: 10.1038/nrn1888
+    evidence: review
+  - key: kriegeskorte2008
+    topic: population
+    authors: Kriegeskorte N, Mur M, Bandettini P
+    year: 2008
+    title: Representational similarity analysis - connecting the branches of systems neuroscience
+    venue: Frontiers in Systems Neuroscience
+    doi: 10.3389/neuro.06.004.2008
+    evidence: computational
+  - key: saxena2019
+    topic: population
+    authors: Saxena S, Cunningham JP
+    year: 2019
+    title: Towards the neural population doctrine
+    venue: Current Opinion in Neurobiology
+    doi: 10.1016/j.conb.2019.02.002
+    evidence: review
+
+  # 6. Brain-computer interfaces ------------------------------------------
+  - key: wolpaw2002
+    topic: bci
+    authors: Wolpaw JR, Birbaumer N, McFarland DJ, Pfurtscheller G, Vaughan TM
+    year: 2002
+    title: Brain-computer interfaces for communication and control
+    venue: Clinical Neurophysiology
+    doi: 10.1016/S1388-2457(02)00057-3
+    evidence: review
+  - key: hochberg2006
+    topic: bci
+    authors: Hochberg LR, Serruya MD, Friehs GM, et al.
+    year: 2006
+    title: Neuronal ensemble control of prosthetic devices by a human with tetraplegia
+    venue: Nature
+    doi: 10.1038/nature04970
+    evidence: clinical
+  - key: willett2021
+    topic: bci
+    authors: Willett FR, Avansino DT, Hochberg LR, Henderson JM, Shenoy KV
+    year: 2021
+    title: High-performance brain-to-text communication via handwriting
+    venue: Nature
+    doi: 10.1038/s41586-021-03506-2
+    evidence: clinical
+  - key: willett2023
+    topic: bci
+    authors: Willett FR, Kunz EM, Fan C, et al.
+    year: 2023
+    title: A high-performance speech neuroprosthesis
+    venue: Nature
+    doi: 10.1038/s41586-023-06377-x
+    evidence: clinical
+
+  # 7. Neural encoding and decoding ---------------------------------------
+  - key: kay2008
+    topic: encoding_decoding
+    authors: Kay KN, Naselaris T, Prenger RJ, Gallant JL
+    year: 2008
+    title: Identifying natural images from human brain activity
+    venue: Nature
+    doi: 10.1038/nature06713
+    evidence: experimental
+  - key: naselaris2011
+    topic: encoding_decoding
+    authors: Naselaris T, Kay KN, Nishimoto S, Gallant JL
+    year: 2011
+    title: Encoding and decoding in fMRI
+    venue: NeuroImage
+    doi: 10.1016/j.neuroimage.2010.07.073
+    evidence: review
+  - key: nishimoto2011
+    topic: encoding_decoding
+    authors: Nishimoto S, Vu AT, Naselaris T, Benjamini Y, Yu B, Gallant JL
+    year: 2011
+    title: Reconstructing visual experiences from brain activity evoked by natural movies
+    venue: Current Biology
+    doi: 10.1016/j.cub.2011.08.031
+    evidence: experimental
+  - key: yamins2016
+    topic: encoding_decoding
+    authors: Yamins DLK, DiCarlo JJ
+    year: 2016
+    title: Using goal-driven deep learning models to understand sensory cortex
+    venue: Nature Neuroscience
+    doi: 10.1038/nn.4244
+    evidence: review
+  - key: tang2023
+    topic: encoding_decoding
+    authors: Tang J, LeBel A, Jain S, Huth AG
+    year: 2023
+    title: Semantic reconstruction of continuous language from non-invasive brain recordings
+    venue: Nature Neuroscience
+    doi: 10.1038/s41593-023-01304-9
+    evidence: experimental
+
+  # 8. Artificial sensory perception --------------------------------------
+  - key: persaud1982
+    topic: artificial_perception
+    authors: Persaud K, Dodd G
+    year: 1982
+    title: Analysis of discrimination mechanisms in the mammalian olfactory system using a model nose
+    venue: Nature
+    doi: 10.1038/299352a0
+    evidence: experimental
+  - key: wilson2009
+    topic: artificial_perception
+    authors: Wilson AD, Baietto M
+    year: 2009
+    title: Applications and advances in electronic-nose technologies
+    venue: Sensors
+    doi: 10.3390/s90705099
+    evidence: review
+
+  # 9. Cross-subject representation alignment -----------------------------
+  - key: haxby2011
+    topic: alignment
+    authors: Haxby JV, Guntupalli JS, Connolly AC, et al.
+    year: 2011
+    title: A common, high-dimensional model of the representational space in human ventral temporal cortex
+    venue: Neuron
+    doi: 10.1016/j.neuron.2011.08.026
+    evidence: computational
+  - key: haxby2020
+    topic: alignment
+    authors: Haxby JV, Guntupalli JS, Nastase SA, Feilong M
+    year: 2020
+    title: "Hyperalignment: modeling shared information encoded in idiosyncratic cortical topographies"
+    venue: eLife
+    doi: 10.7554/eLife.56601
+    evidence: review
+
+  # 10. Sensory prosthetics -----------------------------------------------
+  - key: wilson1991
+    topic: prosthetics
+    authors: Wilson BS, Finley CC, Lawson DT, Wolford RD, Eddington DK, Rabinowitz WM
+    year: 1991
+    title: Better speech recognition with cochlear implants
+    venue: Nature
+    doi: 10.1038/352236a0
+    evidence: clinical
+  - key: tabot2013
+    topic: prosthetics
+    authors: Tabot GA, Dammann JF, Berg JA, et al.
+    year: 2013
+    title: Restoring the sense of touch with a prosthetic hand through a brain interface
+    venue: Proceedings of the National Academy of Sciences
+    doi: 10.1073/pnas.1221113110
+    evidence: experimental
+  - key: raspopovic2014
+    topic: prosthetics
+    authors: Raspopovic S, Capogrosso M, Petrini FM, et al.
+    year: 2014
+    title: Restoring natural sensory feedback in real-time bidirectional hand prostheses
+    venue: Science Translational Medicine
+    doi: 10.1126/scitranslmed.3006820
+    evidence: clinical
+  - key: flesher2016
+    topic: prosthetics
+    authors: Flesher SN, Collinger JL, Foldes ST, et al.
+    year: 2016
+    title: Intracortical microstimulation of human somatosensory cortex
+    venue: Science Translational Medicine
+    doi: 10.1126/scitranslmed.aaf8083
+    evidence: clinical
+  - key: flesher2021
+    topic: prosthetics
+    authors: Flesher SN, Downey JE, Weiss JM, et al.
+    year: 2021
+    title: A brain-computer interface that evokes tactile sensations improves robotic arm control
+    venue: Science
+    doi: 10.1126/science.abd0380
+    evidence: clinical
+  - key: holbrook2019
+    topic: prosthetics
+    authors: Holbrook EH, Puram SV, See RB, Tripp AG, Nair DG
+    year: 2019
+    title: Induction of smell through transethmoid electrical stimulation of the olfactory bulb
+    venue: International Forum of Allergy & Rhinology
+    doi: 10.1002/alr.22237
+    evidence: clinical
+
+  # 11. Digital scent and taste technologies ------------------------------
+  - key: obrist2014
+    topic: digital_chemical_senses
+    authors: Obrist M, Tuch AN, Hornbæk K
+    year: 2014
+    title: "Opportunities for odor: experiences with smell and implications for technology"
+    venue: Proceedings of CHI 2014
+    doi: 10.1145/2556288.2557008
+    evidence: experimental
+  - key: spence2017
+    topic: digital_chemical_senses
+    authors: Spence C, Obrist M, Velasco C, Ranasinghe N
+    year: 2017
+    title: "Digitizing the chemical senses: possibilities & pitfalls"
+    venue: International Journal of Human-Computer Studies
+    doi: 10.1016/j.ijhcs.2017.06.003
+    evidence: review
+
+  # 12. Neural interface cybersecurity ------------------------------------
+  - key: halperin2008
+    topic: neurosecurity
+    authors: Halperin D, Heydt-Benjamin TS, Ransford B, et al.
+    year: 2008
+    title: "Pacemakers and implantable cardiac defibrillators: software radio attacks and zero-power defenses"
+    venue: IEEE Symposium on Security and Privacy
+    doi: 10.1109/SP.2008.31
+    evidence: experimental
+    note: Implantable medical device security, not neural devices; included as the canonical IMD threat-model precedent.
+  - key: denning2009
+    topic: neurosecurity
+    authors: Denning T, Matsuoka Y, Kohno T
+    year: 2009
+    title: "Neurosecurity: security and privacy for neural devices"
+    venue: Neurosurgical Focus
+    doi: 10.3171/2009.4.FOCUS0985
+    evidence: position
+  - key: ienca2016
+    topic: neurosecurity
+    authors: Ienca M, Haselager P
+    year: 2016
+    title: "Hacking the brain: brain-computer interfacing technology and the ethics of neurosecurity"
+    venue: Ethics and Information Technology
+    doi: 10.1007/s10676-016-9398-9
+    evidence: position
+  - key: ienca2017
+    topic: neurosecurity
+    authors: Ienca M, Andorno R
+    year: 2017
+    title: Towards new human rights in the age of neuroscience and neurotechnology
+    venue: Life Sciences, Society and Policy
+    doi: 10.1186/s40504-017-0050-1
+    evidence: position
+  - key: yuste2017
+    topic: neurosecurity
+    authors: Yuste R, Goering S, Agüera y Arcas B, et al.
+    year: 2017
+    title: Four ethical priorities for neurotechnologies and AI
+    venue: Nature
+    doi: 10.1038/551159a
+    evidence: position

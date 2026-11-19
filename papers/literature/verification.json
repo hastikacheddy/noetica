@@ -1,0 +1,539 @@
+{
+  "checked_at": "2026-11-19T13:19:55+00:00",
+  "source": "Crossref REST API",
+  "title_threshold": 0.85,
+  "n_total": 53,
+  "n_verified": 53,
+  "results": [
+    {
+      "key": "buck1991",
+      "doi": "10.1016/0092-8674(91)90418-X",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "A novel multigene family may encode odorant receptors: A molecular basis for odor recognition",
+      "crossref_year": 1991,
+      "crossref_container": "Cell",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "malnic1999",
+      "doi": "10.1016/S0092-8674(00)80581-4",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Combinatorial Receptor Codes for Odors",
+      "crossref_year": 1999,
+      "crossref_container": "Cell",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "stettler2009",
+      "doi": "10.1016/j.neuron.2009.09.005",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Representations of Odor in the Piriform Cortex",
+      "crossref_year": 2009,
+      "crossref_container": "Neuron",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "howard2009",
+      "doi": "10.1038/nn.2324",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Odor quality coding and categorization in human posterior piriform cortex",
+      "crossref_year": 2009,
+      "crossref_container": "Nature Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "gottfried2010",
+      "doi": "10.1038/nrn2883",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Central mechanisms of odour object perception",
+      "crossref_year": 2010,
+      "crossref_container": "Nature Reviews Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "bushdid2014",
+      "doi": "10.1126/science.1249168",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Humans Can Discriminate More than 1 Trillion Olfactory Stimuli",
+      "crossref_year": 2014,
+      "crossref_container": "Science",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "gerkin2015",
+      "doi": "10.7554/eLife.08127",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "The number of olfactory stimuli that humans can discriminate is still unknown",
+      "crossref_year": 2015,
+      "crossref_container": "eLife",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "snitz2013",
+      "doi": "10.1371/journal.pcbi.1003184",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Predicting Odor Perceptual Similarity from Odor Structure",
+      "crossref_year": 2013,
+      "crossref_container": "PLoS Computational Biology",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "keller2016",
+      "doi": "10.1186/s12868-016-0287-2",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Olfactory perception of chemically diverse molecules",
+      "crossref_year": 2016,
+      "crossref_container": "BMC Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "keller2017",
+      "doi": "10.1126/science.aal2014",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Predicting human olfactory perception from chemical features of odor molecules",
+      "crossref_year": 2017,
+      "crossref_container": "Science",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "ravia2020",
+      "doi": "10.1038/s41586-020-2891-7",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "A measure of smell enables the creation of olfactory metamers",
+      "crossref_year": 2020,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "lee2023",
+      "doi": "10.1126/science.ade4401",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "A principal odor map unifies diverse tasks in olfactory perception",
+      "crossref_year": 2023,
+      "crossref_container": "Science",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "chandrashekar2006",
+      "doi": "10.1038/nature05401",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "The receptors and cells for mammalian taste",
+      "crossref_year": 2006,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "yarmolinsky2009",
+      "doi": "10.1016/j.cell.2009.10.001",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Common Sense about Taste: From Mammals to Insects",
+      "crossref_year": 2009,
+      "crossref_container": "Cell",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "chen2011",
+      "doi": "10.1126/science.1204076",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "A Gustotopic Map of Taste Qualities in the Mammalian Brain",
+      "crossref_year": 2011,
+      "crossref_container": "Science",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "peng2015",
+      "doi": "10.1038/nature15763",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Sweet and bitter taste in the brain of awake behaving animals",
+      "crossref_year": 2015,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "johansson2009",
+      "doi": "10.1038/nrn2621",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Coding and use of tactile signals from the fingertips in object manipulation tasks",
+      "crossref_year": 2009,
+      "crossref_container": "Nature Reviews Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "abraira2013",
+      "doi": "10.1016/j.neuron.2013.07.051",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "The Sensory Neurons of Touch",
+      "crossref_year": 2013,
+      "crossref_container": "Neuron",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "caterina1997",
+      "doi": "10.1038/39807",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "The capsaicin receptor: a heat-activated ion channel in the pain pathway",
+      "crossref_year": 1997,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "bautista2007",
+      "doi": "10.1038/nature05910",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "The menthol receptor TRPM8 is the principal detector of environmental cold",
+      "crossref_year": 2007,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "ernst2002",
+      "doi": "10.1038/415429a",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Humans integrate visual and haptic information in a statistically optimal fashion",
+      "crossref_year": 2002,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "stein2008",
+      "doi": "10.1038/nrn2331",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Multisensory integration: current issues from the perspective of the single neuron",
+      "crossref_year": 2008,
+      "crossref_container": "Nature Reviews Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "spence2015",
+      "doi": "10.1016/j.cell.2015.03.007",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Multisensory Flavor Perception",
+      "crossref_year": 2015,
+      "crossref_container": "Cell",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "georgopoulos1986",
+      "doi": "10.1126/science.3749885",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Neuronal Population Coding of Movement Direction",
+      "crossref_year": 1986,
+      "crossref_container": "Science",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "averbeck2006",
+      "doi": "10.1038/nrn1888",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Neural correlations, population coding and computation",
+      "crossref_year": 2006,
+      "crossref_container": "Nature Reviews Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "kriegeskorte2008",
+      "doi": "10.3389/neuro.06.004.2008",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Representational similarity analysis – connecting the branches of systems neuroscience",
+      "crossref_year": 2008,
+      "crossref_container": "Frontiers in Systems Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "saxena2019",
+      "doi": "10.1016/j.conb.2019.02.002",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Towards the neural population doctrine",
+      "crossref_year": 2019,
+      "crossref_container": "Current Opinion in Neurobiology",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "wolpaw2002",
+      "doi": "10.1016/S1388-2457(02)00057-3",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Brain–computer interfaces for communication and control",
+      "crossref_year": 2002,
+      "crossref_container": "Clinical Neurophysiology",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "hochberg2006",
+      "doi": "10.1038/nature04970",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Neuronal ensemble control of prosthetic devices by a human with tetraplegia",
+      "crossref_year": 2006,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "willett2021",
+      "doi": "10.1038/s41586-021-03506-2",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "High-performance brain-to-text communication via handwriting",
+      "crossref_year": 2021,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "willett2023",
+      "doi": "10.1038/s41586-023-06377-x",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "A high-performance speech neuroprosthesis",
+      "crossref_year": 2023,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "kay2008",
+      "doi": "10.1038/nature06713",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Identifying natural images from human brain activity",
+      "crossref_year": 2008,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "naselaris2011",
+      "doi": "10.1016/j.neuroimage.2010.07.073",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Encoding and decoding in fMRI",
+      "crossref_year": 2011,
+      "crossref_container": "NeuroImage",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "nishimoto2011",
+      "doi": "10.1016/j.cub.2011.08.031",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Reconstructing Visual Experiences from Brain Activity Evoked by Natural Movies",
+      "crossref_year": 2011,
+      "crossref_container": "Current Biology",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "yamins2016",
+      "doi": "10.1038/nn.4244",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Using goal-driven deep learning models to understand sensory cortex",
+      "crossref_year": 2016,
+      "crossref_container": "Nature Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "tang2023",
+      "doi": "10.1038/s41593-023-01304-9",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+      "crossref_year": 2023,
+      "crossref_container": "Nature Neuroscience",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "persaud1982",
+      "doi": "10.1038/299352a0",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Analysis of discrimination mechanisms in the mammalian olfactory system using a model nose",
+      "crossref_year": 1982,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "wilson2009",
+      "doi": "10.3390/s90705099",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Applications and Advances in Electronic-Nose Technologies",
+      "crossref_year": 2009,
+      "crossref_container": "Sensors",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "haxby2011",
+      "doi": "10.1016/j.neuron.2011.08.026",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "A Common, High-Dimensional Model of the Representational Space in Human Ventral Temporal Cortex",
+      "crossref_year": 2011,
+      "crossref_container": "Neuron",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "haxby2020",
+      "doi": "10.7554/eLife.56601",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Hyperalignment: Modeling shared information encoded in idiosyncratic cortical topographies",
+      "crossref_year": 2020,
+      "crossref_container": "eLife",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "wilson1991",
+      "doi": "10.1038/352236a0",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Better speech recognition with cochlear implants",
+      "crossref_year": 1991,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "tabot2013",
+      "doi": "10.1073/pnas.1221113110",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Restoring the sense of touch with a prosthetic hand through a brain interface",
+      "crossref_year": 2013,
+      "crossref_container": "Proceedings of the National Academy of Sciences",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "raspopovic2014",
+      "doi": "10.1126/scitranslmed.3006820",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Restoring Natural Sensory Feedback in Real-Time Bidirectional Hand Prostheses",
+      "crossref_year": 2014,
+      "crossref_container": "Science Translational Medicine",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "flesher2016",
+      "doi": "10.1126/scitranslmed.aaf8083",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Intracortical microstimulation of human somatosensory cortex",
+      "crossref_year": 2016,
+      "crossref_container": "Science Translational Medicine",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "flesher2021",
+      "doi": "10.1126/science.abd0380",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "A brain-computer interface that evokes tactile sensations improves robotic arm control",
+      "crossref_year": 2021,
+      "crossref_container": "Science",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "holbrook2019",
+      "doi": "10.1002/alr.22237",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Induction of smell through transethmoid electrical stimulation of the olfactory bulb",
+      "crossref_year": 2019,
+      "crossref_container": "International Forum of Allergy &amp; Rhinology",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "obrist2014",
+      "doi": "10.1145/2556288.2557008",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Opportunities for odor: experiences with smell and implications for technology",
+      "crossref_year": 2014,
+      "crossref_container": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "spence2017",
+      "doi": "10.1016/j.ijhcs.2017.06.003",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Digitizing the chemical senses: Possibilities &amp; pitfalls",
+      "crossref_year": 2017,
+      "crossref_container": "International Journal of Human-Computer Studies",
+      "title_similarity": 0.964
+    },
+    {
+      "key": "halperin2008",
+      "doi": "10.1109/SP.2008.31",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Pacemakers and Implantable Cardiac Defibrillators: Software Radio Attacks and Zero-Power Defenses",
+      "crossref_year": 2008,
+      "crossref_container": "2008 IEEE Symposium on Security and Privacy (sp 2008)",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "denning2009",
+      "doi": "10.3171/2009.4.FOCUS0985",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Neurosecurity: security and privacy for neural devices",
+      "crossref_year": 2009,
+      "crossref_container": "Neurosurgical Focus",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "ienca2016",
+      "doi": "10.1007/s10676-016-9398-9",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Hacking the brain: brain–computer interfacing technology and the ethics of neurosecurity",
+      "crossref_year": 2016,
+      "crossref_container": "Ethics and Information Technology",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "ienca2017",
+      "doi": "10.1186/s40504-017-0050-1",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Towards new human rights in the age of neuroscience and neurotechnology",
+      "crossref_year": 2017,
+      "crossref_container": "Life Sciences, Society and Policy",
+      "title_similarity": 1.0
+    },
+    {
+      "key": "yuste2017",
+      "doi": "10.1038/551159a",
+      "status": "verified",
+      "ok": true,
+      "crossref_title": "Four ethical priorities for neurotechnologies and AI",
+      "crossref_year": 2017,
+      "crossref_container": "Nature",
+      "title_similarity": 1.0
+    }
+  ]
+}
