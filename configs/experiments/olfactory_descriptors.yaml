@@ -1,0 +1,60 @@
+# EXP-OLF-002 - RDKit molecular descriptors as input (RQ1)
+#
+# Declared 2026-11-19, after EXP-OLF-001/001b/001c results were seen
+# (commit bd0228f). Compares a second fixed input representation against the
+# Morgan-fingerprint reference (EXP-OLF-001, mean r 0.380 [0.338, 0.416]).
+#
+# Changes from EXP-OLF-001:
+#   * encoder: RDKit 2-D descriptors (rdkit.Chem.Descriptors.descList)
+#     instead of Morgan fingerprints;
+#   * alpha grid 10^-2 ... 10^6 (shared alpha), wide enough for a ~200-feature
+#     input, which may need far less shrinkage than 2048 bits.
+# Data, targets, split, seed, baselines and evaluation are unchanged.
+#
+# Preprocessing fixed before any modelling (label-free):
+#   * drop descriptors that are non-finite for any of the 480 molecules
+#     (an inspection on 2026-11-19 found 8, all BCUT2D_*);
+#   * signed log1p on every descriptor; standardisation inside training folds.
+#
+# Reporting rules, fixed now:
+#   * better / worse than EXP-OLF-001 only if mean-r CIs do not overlap;
+#     otherwise "no detectable difference";
+#   * report per-target r next to EXP-OLF-001;
+#   * if the chosen alpha sits at a grid edge, say so and do not re-run with
+#     a new grid without a new declaration.
+id: EXP-OLF-002
+experiment: exp-olf-002-rdkit-descriptors-to-perceptual
+output: experiments/olfactory/results/exp-olf-002
+seed: 20261119
+data:
+  manifest: datasets/manifests/keller2016-psychophysics.yaml
+  raw_root: datasets/raw
+  target_level: population_mean
+  concentration: high
+  exclude_replicates: true
+  scales_require_detection: true
+  descriptor_missing_as_zero: true
+  drop_molecules_never_detected: true
+  smiles_source: pubchem-pug-rest
+encoder:
+  name: rdkit-descriptors       # the only substantive change from EXP-OLF-001
+  transform: signed_log1p
+split:
+  strategy: group_kfold
+  group_by: molecule
+  n_splits: 5
+  shuffle_groups: true
+models:
+  - name: mean-baseline
+  - name: ridge
+    alphas_logspace: {start: -2, stop: 6, num: 17}  # 10^-2 ... 10^6, half-decade steps
+evaluation:
+  primary_metric: mean_columnwise_pearson
+  secondary_metrics: [per_target_pearson, mse]
+  bootstrap:
+    n_boot: 1000
+    alpha: 0.05
+    resample_unit: molecule
+  noise_ceiling: replicate_population_mean_pearson
+tracking:
+  mlflow: false

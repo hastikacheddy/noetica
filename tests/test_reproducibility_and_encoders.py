@@ -49,3 +49,21 @@ def test_run_record_tracks_git_state() -> None:
         assert rec.git_dirty is None
     else:
         assert isinstance(rec.git_dirty, bool)
+
+
+def test_rdkit_descriptor_encoder() -> None:
+    pytest.importorskip("rdkit")
+    from noetica.encoders import RDKitDescriptorEncoder
+
+    smiles = ["CCO", "c1ccccc1", "CC(=O)OCC(C)C", "O"]  # water stresses BCUT2D
+    rep = RDKitDescriptorEncoder().transform(smiles, ids=["a", "b", "c", "d"])
+    raw = RDKitDescriptorEncoder(transform=None).transform(smiles)
+    assert rep.origin is DataOrigin.DERIVED
+    assert rep.feature_names is not None and len(rep.feature_names) == rep.n_features
+    assert np.isfinite(rep.values).all()
+    assert rep.metadata["dropped"] == raw.metadata["dropped"]
+    np.testing.assert_allclose(
+        rep.values, np.sign(raw.values) * np.log1p(np.abs(raw.values))
+    )
+    with pytest.raises(ValueError):
+        RDKitDescriptorEncoder(transform="zscore")

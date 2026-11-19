@@ -21,7 +21,7 @@ import yaml
 
 from noetica.data import keller2016, pubchem
 from noetica.decoders import MeanBaseline, RidgeDecoder
-from noetica.encoders import MorganFingerprintEncoder
+from noetica.encoders import Encoder, MorganFingerprintEncoder, RDKitDescriptorEncoder
 from noetica.experiments.crossval import CVResult, evaluate, out_of_fold
 from noetica.provenance import DataOrigin, DatasetManifest, Modality, verify_files
 from noetica.representations import SensoryRepresentation
@@ -89,9 +89,14 @@ def main() -> int:
     smiles = pubchem.smiles_for(targets.index, cache)
     ids = [str(c) for c in targets.index]
     enc = cfg["encoder"]
-    X = MorganFingerprintEncoder(radius=enc["radius"], n_bits=enc["n_bits"]).transform(
-        [smiles[c] for c in targets.index], ids=ids
-    )
+    encoder: Encoder[str]
+    if enc["name"] == "morgan":
+        encoder = MorganFingerprintEncoder(radius=enc["radius"], n_bits=enc["n_bits"])
+    elif enc["name"] == "rdkit-descriptors":
+        encoder = RDKitDescriptorEncoder(transform=enc.get("transform"))
+    else:
+        raise ValueError(f"unknown encoder {enc['name']!r}")
+    X = encoder.transform([smiles[c] for c in targets.index], ids=ids)
     Y = SensoryRepresentation(
         targets[list(keller2016.TARGETS)].to_numpy(),
         modality=Modality.OLFACTORY,
@@ -193,6 +198,13 @@ def main() -> int:
         f"- Uncommitted changes at run time: {'YES' if record.git_dirty else 'no'}",
         f"- Molecules: {Y.n_samples} (high concentration, replicates excluded); "
         f"targets: {Y.n_features}",
+        f"- Input: `{X.space}`, {X.n_features} features"
+        + (
+            f" ({len(X.metadata['dropped'])} dropped as non-finite: "
+            f"{', '.join(X.metadata['dropped'])})"
+            if X.metadata.get("dropped")
+            else ""
+        ),
         f"- Ridge alpha grid: {lo_edge:g} … {hi_edge:g} ({len(ridge_grid)} values); "
         + (
             f"chosen per fold: {fa[:, 0].tolist()}"
