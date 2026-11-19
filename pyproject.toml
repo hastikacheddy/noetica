@@ -56,8 +56,8 @@ dev = [
 all = ["noetica[chem,deep,graph,neuro,tracking,hf]"]
 
 [project.urls]
-Documentation = "https://github.com/OWNER/noetica/tree/main/docs"
-Issues = "https://github.com/OWNER/noetica/issues"
+Documentation = "https://github.com/hastikacheddy/noetica/tree/main/docs"
+Issues = "https://github.com/hastikacheddy/noetica/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

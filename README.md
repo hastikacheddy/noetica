@@ -6,7 +6,7 @@
 
 *A computational research programme on learning shared representations of human sensory experience.*
 
-[![CI](https://github.com/OWNER/noetica/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/hastikacheddy/noetica/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3b4a5a)
 ![Status](https://img.shields.io/badge/status-phase%201%20%C2%B7%20foundations-6b7b8c)
 ![License](https://img.shields.io/badge/license-MIT-8a9aaa)
@@ -115,7 +115,7 @@ tests/           unit and integration tests
 ## Quick start
 
 ```bash
-git clone https://github.com/OWNER/noetica.git
+git clone https://github.com/hastikacheddy/noetica.git
 cd noetica
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
