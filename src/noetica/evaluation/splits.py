@@ -39,10 +39,19 @@ def group_train_test_split(
 
 
 def group_kfold(
-    groups: Sequence[str], *, n_splits: int = 5
+    groups: Sequence[str], *, n_splits: int = 5, seed: int | None = None
 ) -> Iterator[tuple[NDArray[np.int64], NDArray[np.int64]]]:
-    """Grouped K-fold; deterministic given the group labels."""
+    """Grouped K-fold.
+
+    Without ``seed`` the fold assignment is a deterministic function of the
+    group labels. With ``seed`` the groups are shuffled reproducibly first.
+    """
     g = np.asarray(groups)
-    for train, test in GroupKFold(n_splits=n_splits).split(np.zeros(len(g)), groups=g):
+    kf = (
+        GroupKFold(n_splits=n_splits)
+        if seed is None
+        else GroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    )
+    for train, test in kf.split(np.zeros(len(g)), groups=g):
         assert_disjoint(g[train].tolist(), g[test].tolist())
         yield train.astype(np.int64), test.astype(np.int64)

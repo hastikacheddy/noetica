@@ -1,27 +1,41 @@
-# Candidate dataset for RQ1. NOT YET DOWNLOADED OR AUDITED.
+# Audited 2026-11-19 - see datasets/provenance/audits/keller2016.md
 name: keller2016-psychophysics
 version: "publication-2016"
 modality: olfactory
 origin: measured
 description: >-
-  Human psychophysical ratings of structurally diverse odorant molecules
-  (intensity, pleasantness and semantic descriptors) published with
-  Keller & Vosshall (2016), BMC Neuroscience; source data for the DREAM
-  Olfaction Prediction Challenge (Keller et al., 2017, Science).
+  Human psychophysical ratings of 480 structurally diverse odorant molecules,
+  each at two dilutions in paraffin oil, plus 20 molecules presented twice at
+  both dilutions (1000 stimuli). 55 subjects rated intensity, pleasantness and
+  familiarity (0-100) and applied 20 semantic odour descriptors. Published as
+  Additional file 1 of Keller & Vosshall (2016), BMC Neuroscience 17:55; source
+  data for the DREAM Olfaction Prediction Challenge (Keller et al., 2017).
 source_url: https://doi.org/10.1186/s12868-016-0287-2
 citation_doi: 10.1186/s12868-016-0287-2
-license: UNVERIFIED - licence of supplementary data to be confirmed in Phase 2 audit
+license: CC0-1.0
 access: public
 contains_human_data: true
 ethics_reference: >-
-  Per the source publication's ethics declaration; exact approval statement
-  to be transcribed during the Phase 2 audit.
-retrieved_at: null
-audit_status: pending
-files: []
+  Approved and monitored by The Rockefeller University Institutional Review
+  Board (protocol LVO-0780); written informed consent from all subjects
+  (source publication, "Ethics approval and consent to participate").
+retrieved_at: "2026-11-19"
+audit_status: approved
+files:
+  - path: keller2016/12868_2016_287_MOESM1_ESM.xlsx
+    sha256: efcb1b07558431c869c5578abcd3fa1e4405a38cc68a8b1c1621594c673d9f62
+    description: >-
+      Original supplementary spreadsheet, retrieved from the Pyrfume mirror
+      https://github.com/pyrfume/pyrfume-data/tree/main/keller_2016 (MIT repo;
+      file is the publisher's Additional file 1, 9,461,137 bytes).
 known_limitations:
-  - Single-site cohort; demographic and cultural representativeness not yet assessed.
-  - Semantic descriptor ratings are vocabulary-dependent.
-  - Individual ratings are noisy; test-retest reliability must be estimated before modelling.
-  - Molecules presented at more than one concentration - split by molecule to avoid leakage.
-notes: Audit tasks tracked in docs/roadmap.md (Phase 2).
+  - Single-site cohort (New York); demographic and cultural representativeness not assessed in this project.
+  - Semantic descriptor ratings are vocabulary-dependent and sparse (applied on about a third of detecting trials).
+  - Intensity, pleasantness and familiarity are recorded only when the subject reported smelling something (about 25% of trials are non-detections).
+  - Dilutions were chosen per molecule, so "high concentration" is not a fixed physical concentration across molecules.
+  - Two rows store a CAS number in the CID column; corrected by name lookup (see noetica.data.keller2016.CID_CORRECTIONS).
+  - The file contains per-subject demographics and free-text responses; NOETICA loaders do not read these columns.
+notes: >-
+  Retrieved from a mirror rather than the publisher (the publisher page required
+  a sign-in check from automated clients). Byte size matches the mirror's
+  listing; a direct comparison with the publisher's copy is still outstanding.

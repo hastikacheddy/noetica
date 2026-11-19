@@ -1,0 +1,194 @@
+"""EXP-OLF-001: molecular -> perceptual baseline on Keller & Vosshall (2016).
+
+Usage (from the repository root):
+    python experiments/olfactory/run_exp_olf_001.py [--config PATH] [--n-boot N]
+
+Requires the ``chem`` and ``data`` extras and the audited raw file pinned in
+the manifest. Writes results/exp-olf-001/ next to this script.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import yaml
+
+from noetica.data import keller2016, pubchem
+from noetica.decoders import MeanBaseline, RidgeDecoder
+from noetica.encoders import MorganFingerprintEncoder
+from noetica.experiments.crossval import CVResult, evaluate, out_of_fold
+from noetica.provenance import DataOrigin, DatasetManifest, Modality, verify_files
+from noetica.representations import SensoryRepresentation
+from noetica.reproducibility import RunRecord, set_global_seed
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).resolve().parent / "results" / "exp-olf-001"
+
+
+def _fmt(t: tuple[float, float, float], digits: int = 3) -> str:
+    est, lo, hi = t
+    if math.isnan(est):
+        return "n/a"
+    return f"{est:.{digits}f} [{lo:.{digits}f}, {hi:.{digits}f}]"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "--config",
+        type=Path,
+        default=ROOT / "configs/experiments/olfactory_baseline.yaml",
+    )
+    ap.add_argument("--n-boot", type=int, default=None, help="override for smoke tests")
+    args = ap.parse_args()
+
+    cfg: dict[str, Any] = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    seed = int(cfg["seed"])
+    set_global_seed(seed)
+    boot = cfg["evaluation"]["bootstrap"]
+    n_boot = args.n_boot or int(boot["n_boot"])
+    # Captured before any output is written, so git state reflects the code run.
+    record = RunRecord(
+        experiment=cfg["experiment"], seed=seed, config={**cfg, "n_boot_used": n_boot}
+    )
+    if record.git_dirty:
+        print("WARNING: uncommitted changes - this run is not tied to a commit")
+
+    # 1. Provenance gate --------------------------------------------------
+    manifest = DatasetManifest.from_yaml(ROOT / cfg["data"]["manifest"])
+    errors = manifest.validate()
+    if manifest.audit_status != "approved":
+        errors.append(f"manifest audit_status is {manifest.audit_status!r}")
+    errors += verify_files(manifest, ROOT / cfg["data"]["raw_root"])
+    if errors:
+        raise SystemExit("provenance check failed:\n  " + "\n  ".join(errors))
+    raw_path = ROOT / cfg["data"]["raw_root"] / manifest.files[0].path
+
+    # 2. Targets ----------------------------------------------------------
+    ratings = keller2016.tidy(keller2016.read_raw(raw_path))
+    targets = keller2016.population_targets(
+        ratings,
+        concentration=cfg["data"]["concentration"],
+        exclude_replicates=cfg["data"]["exclude_replicates"],
+    )
+    ceiling = keller2016.replicate_reliability(ratings)
+
+    # 3. Inputs -----------------------------------------------------------
+    cache = ROOT / "datasets/processed/keller2016/cid_smiles.csv"
+    smiles = pubchem.smiles_for(targets.index, cache)
+    ids = [str(c) for c in targets.index]
+    enc = cfg["encoder"]
+    X = MorganFingerprintEncoder(radius=enc["radius"], n_bits=enc["n_bits"]).transform(
+        [smiles[c] for c in targets.index], ids=ids
+    )
+    Y = SensoryRepresentation(
+        targets[list(keller2016.TARGETS)].to_numpy(),
+        modality=Modality.OLFACTORY,
+        origin=DataOrigin.DERIVED,  # population means of measured ratings
+        sample_ids=ids,
+        feature_names=keller2016.TARGETS,
+        space="keller2016-population-mean",
+    )
+
+    # 4. Models -----------------------------------------------------------
+    factories: dict[str, Any] = {}
+    for m in cfg["models"]:
+        if m["name"] == "mean-baseline":
+            factories[m["name"]] = MeanBaseline
+        elif m["name"] == "ridge":
+            alphas = tuple(m["alphas"])
+            factories[m["name"]] = lambda a=alphas: RidgeDecoder(alphas=a)
+        else:
+            raise ValueError(f"unknown model {m['name']!r}")
+
+    results: dict[str, CVResult] = {}
+    for name, make in factories.items():
+        oof, alphas = out_of_fold(
+            make, X, Y, n_splits=cfg["split"]["n_splits"], seed=seed
+        )
+        results[name] = evaluate(
+            name,
+            oof,
+            Y,
+            keller2016.TARGETS,
+            n_boot=n_boot,
+            alpha=float(boot["alpha"]),
+            seed=seed,
+            fold_alphas=alphas,
+            correlations=not isinstance(make(), MeanBaseline),
+        )
+
+    # 5. Record -----------------------------------------------------------
+    OUT.mkdir(parents=True, exist_ok=True)
+    ridge = results["ridge"]
+    per_target = pd.DataFrame(
+        {
+            "ridge_r": {t: v[0] for t, v in ridge.per_target_r.items()},
+            "ridge_r_ci_low": {t: v[1] for t, v in ridge.per_target_r.items()},
+            "ridge_r_ci_high": {t: v[2] for t, v in ridge.per_target_r.items()},
+        }
+    ).join(ceiling.rename(columns={"pearson_r": "retest_r", "n_pairs": "retest_pairs"}))
+    per_target.index.name = "target"
+    per_target.loc[list(keller2016.TARGETS)].to_csv(
+        OUT / "per_target.csv", float_format="%.4f"
+    )
+
+    metrics: dict[str, float] = {"n_molecules": float(Y.n_samples)}
+    for name, r in results.items():
+        for label, triple in (("mean_r", r.mean_r), ("mse", r.mse)):
+            for suffix, v in zip(("", "_ci_low", "_ci_high"), triple, strict=True):
+                metrics[f"{name}_{label}{suffix}"] = float(v)
+    metrics["retest_mean_r"] = float(ceiling["pearson_r"].mean())
+
+    record.metrics = metrics
+    record.notes = (
+        f"manifest sha256 verified; smiles cache {cache.relative_to(ROOT)}; "
+        f"ridge fold alphas {ridge.fold_alphas}"
+    )
+    record.save(OUT / "run_record.json")
+
+    lines = [
+        "# EXP-OLF-001 results",
+        "",
+        "*Generated by `run_exp_olf_001.py`; do not edit by hand.*",
+        "",
+        f"- Run: `{record.started_at}` · commit `{record.git_commit}` · "
+        f"config hash `{record.config_hash}` · seed {seed} · bootstrap n={n_boot}",
+        f"- Uncommitted changes at run time: {'YES' if record.git_dirty else 'no'}",
+        f"- Molecules: {Y.n_samples} (high concentration, replicates excluded); "
+        f"targets: {Y.n_features}",
+        f"- Ridge alpha per fold: {ridge.fold_alphas}",
+        "",
+        "| Model | Mean Pearson r across targets [95% CI] | MSE [95% CI] |",
+        "| --- | --- | --- |",
+    ]
+    for name, r in results.items():
+        lines.append(f"| {name} | {_fmt(r.mean_r)} | {_fmt(r.mse, 1)} |")
+    lines += [
+        "",
+        f"Test-retest noise ceiling (mean across targets): "
+        f"r = {ceiling['pearson_r'].mean():.3f} "
+        f"(from {int(ceiling['n_pairs'].max())} replicate stimulus pairs, "
+        "both concentrations)",
+        "",
+        "| Target | Ridge r [95% CI] | Test-retest r |",
+        "| --- | --- | --- |",
+    ]
+    for t in keller2016.TARGETS:
+        lines.append(
+            f"| {t} | {_fmt(ridge.per_target_r[t])} "
+            f"| {ceiling.loc[t, 'pearson_r']:.3f} |"
+        )
+    (OUT / "results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+    print(json.dumps({k: round(v, 4) for k, v in metrics.items()}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

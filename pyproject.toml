@@ -40,6 +40,7 @@ dependencies = [
 
 [project.optional-dependencies]
 chem = ["rdkit>=2023.9"]
+data = ["openpyxl>=3.1"]
 deep = ["torch>=2.2"]
 graph = ["torch>=2.2", "torch-geometric>=2.5"]
 neuro = ["mne>=1.6"]
@@ -52,8 +53,9 @@ dev = [
   "mypy>=1.10",
   "pre-commit>=3.6",
   "types-PyYAML>=6.0",
+  "pandas-stubs>=2.1",
 ]
-all = ["noetica[chem,deep,graph,neuro,tracking,hf]"]
+all = ["noetica[chem,data,deep,graph,neuro,tracking,hf]"]
 
 [project.urls]
 Documentation = "https://github.com/hastikacheddy/noetica/tree/main/docs"

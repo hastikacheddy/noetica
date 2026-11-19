@@ -27,6 +27,7 @@ datasets/
 
 | Manifest | Modality | Origin | Audit |
 | --- | --- | --- | --- |
-| `keller2016-psychophysics.yaml` | olfactory | measured | **pending** (Phase 2) |
+| `keller2016-psychophysics.yaml` | olfactory | measured | **approved** 2026-11-19 ([audit](provenance/audits/keller2016.md)) |
 
-No dataset has been downloaded or used in any experiment yet.
+To obtain the raw file, download the source listed in the manifest into
+`datasets/raw/`. Experiments refuse to run unless its SHA-256 matches.

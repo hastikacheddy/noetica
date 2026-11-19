@@ -58,10 +58,10 @@ def config_hash(config: dict[str, Any]) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
 
-def _git_commit(cwd: Path | None = None) -> str | None:
+def _git(*args: str, cwd: Path | None = None) -> str | None:
     try:
         out = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
+            ["git", *args],
             cwd=cwd,
             capture_output=True,
             text=True,
@@ -70,7 +70,20 @@ def _git_commit(cwd: Path | None = None) -> str | None:
         )
     except (OSError, subprocess.SubprocessError):
         return None
-    return out.stdout.strip() or None
+    return out.stdout
+
+
+def _git_commit(cwd: Path | None = None) -> str | None:
+    out = _git("rev-parse", "HEAD", cwd=cwd)
+    if out is None:
+        return None
+    return out.strip() or None
+
+
+def _git_dirty(cwd: Path | None = None) -> bool | None:
+    """True if tracked or untracked (non-ignored) files differ from HEAD."""
+    out = _git("status", "--porcelain", cwd=cwd)
+    return None if out is None else bool(out.strip())
 
 
 def _package_versions() -> dict[str, str]:
@@ -92,6 +105,7 @@ class RunRecord:
     config: dict[str, Any]
     config_hash: str = ""
     git_commit: str | None = None
+    git_dirty: bool | None = None
     python: str = field(default_factory=lambda: sys.version.split()[0])
     platform: str = field(default_factory=platform.platform)
     packages: dict[str, str] = field(default_factory=_package_versions)
@@ -106,6 +120,7 @@ class RunRecord:
             self.config_hash = config_hash(self.config)
         if self.git_commit is None:
             self.git_commit = _git_commit()
+            self.git_dirty = _git_dirty()
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=2, sort_keys=True, default=str)

@@ -12,13 +12,13 @@ Status key: ✅ done · 🔄 in progress · ⬜ planned
 - ✅ Unit and integration tests (synthetic data only)
 - ⬜ Systematic literature-search protocol (see review gaps)
 
-## Phase 2 — Olfactory data and baselines
+## Phase 2 — Olfactory data and baselines (in progress)
 
-- ⬜ Audit public olfactory datasets: licence, access, provenance, overlap and duplicate molecules
-- ⬜ Pin approved datasets with checksummed manifests
-- ⬜ Molecular representations: fingerprints and descriptors (RDKit); graph representations (PyG) where justified
+- 🔄 Audit public olfactory datasets: licence, access, provenance, overlap and duplicate molecules (Keller 2016 ✅ approved; others pending)
+- 🔄 Pin approved datasets with checksummed manifests (Keller 2016 ✅)
+- 🔄 Molecular representations: Morgan fingerprints ✅; descriptors (RDKit) and graph representations (PyG) where justified ⬜
 - ⬜ Perceptual representations: descriptor spaces and population vs individual targets
-- ⬜ Baseline experiments (RQ1) with molecule-grouped CV, bootstrap CIs and noise ceilings
+- 🔄 Baseline experiments (RQ1) with molecule-grouped CV, bootstrap CIs and noise ceilings (EXP-OLF-001 ✅; EXP-OLF-001b planned)
 - ⬜ MLflow experiment tracking
 
 **Milestone M2:** a reproducible RQ1 baseline report, null results included.

@@ -41,3 +41,11 @@ def test_morgan_encoder() -> None:
     assert rep.origin is DataOrigin.DERIVED
     with pytest.raises(ValueError):
         MorganFingerprintEncoder().transform(["not-a-smiles(("])
+
+
+def test_run_record_tracks_git_state() -> None:
+    rec = RunRecord(experiment="unit", seed=0, config={})
+    if rec.git_commit is None:
+        assert rec.git_dirty is None
+    else:
+        assert isinstance(rec.git_dirty, bool)

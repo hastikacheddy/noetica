@@ -1,9 +1,22 @@
-# EXP-OLF-001 - status: PLANNED (no runner implemented yet; Phase 2)
+# EXP-OLF-001 - molecular -> perceptual baseline (RQ1)
+#
+# Pre-registration v1: 2026-11-19 (Phase 1 commit 0b120a5).
+# Amendment A1, 2026-11-19, written BEFORE the first run, after the dataset
+# audit (datasets/provenance/audits/keller2016.md). It fixes preprocessing
+# details that v1 left open. No results had been seen when it was written.
 experiment: exp-olf-001-molecular-to-perceptual-baseline
 seed: 20261119
 data:
   manifest: datasets/manifests/keller2016-psychophysics.yaml
+  raw_root: datasets/raw
   target_level: population_mean   # population_mean | individual
+  # --- Amendment A1 -------------------------------------------------------
+  concentration: high             # use the more concentrated of each molecule's two dilutions
+  exclude_replicates: true        # the 40 replicate stimuli are held out for the noise ceiling
+  scales_require_detection: true  # intensity/pleasantness/familiarity only from "I smell something" trials (blank otherwise in the source)
+  descriptor_missing_as_zero: true  # among detecting trials, an unapplied descriptor counts as 0
+  drop_molecules_never_detected: true
+  smiles_source: pubchem-pug-rest  # SMILES looked up by CID; cached in datasets/processed (git-ignored)
 encoder:
   name: morgan
   radius: 2
@@ -12,15 +25,18 @@ split:
   strategy: group_kfold
   group_by: molecule
   n_splits: 5
+  shuffle_groups: true            # A1: shuffled with `seed` (sklearn GroupKFold shuffle)
 models:
   - name: mean-baseline
   - name: ridge
     alphas: [0.1, 1.0, 10.0, 100.0, 1000.0]
 evaluation:
-  primary_metric: mean_columnwise_pearson
+  primary_metric: mean_columnwise_pearson   # over out-of-fold predictions, all 23 targets
+  secondary_metrics: [per_target_pearson, mse]
   bootstrap:
     n_boot: 1000
     alpha: 0.05
     resample_unit: molecule
+  noise_ceiling: replicate_population_mean_pearson   # A1: from the 40 replicate stimulus pairs
 tracking:
   mlflow: false
