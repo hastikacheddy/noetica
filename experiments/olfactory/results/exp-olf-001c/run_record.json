@@ -1,0 +1,94 @@
+{
+  "config": {
+    "data": {
+      "concentration": "high",
+      "descriptor_missing_as_zero": true,
+      "drop_molecules_never_detected": true,
+      "exclude_replicates": true,
+      "manifest": "datasets/manifests/keller2016-psychophysics.yaml",
+      "raw_root": "datasets/raw",
+      "scales_require_detection": true,
+      "smiles_source": "pubchem-pug-rest",
+      "target_level": "population_mean"
+    },
+    "encoder": {
+      "n_bits": 2048,
+      "name": "morgan",
+      "radius": 2
+    },
+    "evaluation": {
+      "bootstrap": {
+        "alpha": 0.05,
+        "n_boot": 1000,
+        "resample_unit": "molecule"
+      },
+      "noise_ceiling": "replicate_population_mean_pearson",
+      "primary_metric": "mean_columnwise_pearson",
+      "secondary_metrics": [
+        "per_target_pearson",
+        "mse"
+      ]
+    },
+    "experiment": "exp-olf-001c-molecular-to-perceptual-per-target-alpha",
+    "id": "EXP-OLF-001c",
+    "models": [
+      {
+        "name": "mean-baseline"
+      },
+      {
+        "alpha_per_target": true,
+        "alphas_logspace": {
+          "num": 13,
+          "start": 0,
+          "stop": 6
+        },
+        "name": "ridge"
+      }
+    ],
+    "n_boot_used": 1000,
+    "output": "experiments/olfactory/results/exp-olf-001c",
+    "seed": 20261119,
+    "split": {
+      "group_by": "molecule",
+      "n_splits": 5,
+      "shuffle_groups": true,
+      "strategy": "group_kfold"
+    },
+    "tracking": {
+      "mlflow": false
+    }
+  },
+  "config_hash": "049cae73b069096c",
+  "experiment": "exp-olf-001c-molecular-to-perceptual-per-target-alpha",
+  "git_commit": "d0e6f970967710911fa682534e859a6784b6a879",
+  "git_dirty": false,
+  "metrics": {
+    "mean-baseline_mean_r": NaN,
+    "mean-baseline_mean_r_ci_high": NaN,
+    "mean-baseline_mean_r_ci_low": NaN,
+    "mean-baseline_mse": 40.64055958765326,
+    "mean-baseline_mse_ci_high": 43.54553123696963,
+    "mean-baseline_mse_ci_low": 37.88195227514349,
+    "n_molecules": 480.0,
+    "retest_mean_r": 0.6163809860567099,
+    "ridge_mean_r": 0.3709864125817344,
+    "ridge_mean_r_ci_high": 0.4072944287045923,
+    "ridge_mean_r_ci_low": 0.3298520441603292,
+    "ridge_mse": 35.067823598752156,
+    "ridge_mse_ci_high": 37.79641678385249,
+    "ridge_mse_ci_low": 32.56167239470264
+  },
+  "notes": "manifest sha256 verified; smiles cache datasets\\processed\\keller2016\\cid_smiles.csv; ridge fold alphas [[3162.2776601683795, 316.22776601683796, 1000.0, 316.22776601683796, 316.22776601683796, 316.22776601683796, 316.22776601683796, 1000.0, 316.22776601683796, 316.22776601683796, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 316.22776601683796, 1000.0, 1000.0, 316.22776601683796, 1000.0], [3162.2776601683795, 316.22776601683796, 1000.0, 316.22776601683796, 316.22776601683796, 316.22776601683796, 316.22776601683796, 1000.0, 1000.0, 1000.0, 3162.2776601683795, 1000.0, 316.22776601683796, 1000.0, 3162.2776601683795, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0], [1000.0, 316.22776601683796, 1000.0, 1000.0, 316.22776601683796, 316.22776601683796, 316.22776601683796, 1000.0, 316.22776601683796, 1000.0, 3162.2776601683795, 1000.0, 1000.0, 1000.0, 3162.2776601683795, 1000.0, 1000.0, 1000.0, 316.22776601683796, 3162.2776601683795, 1000.0, 1000.0, 1000.0], [3162.2776601683795, 316.22776601683796, 1000.0, 316.22776601683796, 316.22776601683796, 316.22776601683796, 316.22776601683796, 1000.0, 1000.0, 1000.0, 3162.2776601683795, 1000.0, 316.22776601683796, 1000.0, 3162.2776601683795, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0], [3162.2776601683795, 316.22776601683796, 1000.0, 316.22776601683796, 316.22776601683796, 316.22776601683796, 1000.0, 1000.0, 1000.0, 1000.0, 3162.2776601683795, 1000.0, 316.22776601683796, 1000.0, 3162.2776601683795, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0]]",
+  "packages": {
+    "noetica": "0.1.0.dev0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "rdkit": "2026.9.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "seed": 20261119,
+  "started_at": "2026-11-19T16:16:19+00:00"
+}

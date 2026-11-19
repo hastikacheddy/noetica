@@ -67,3 +67,30 @@ declared in commit `138420b` before the run.
   - `RidgeCV` selects one α shared by all 23 targets. Per-target α
     (`alpha_per_target=True`) has not been tried, and some targets may
     prefer different regularisation.
+
+## EXP-OLF-001c · Per-target regularisation
+
+**Status: COMPLETE (post-hoc follow-up).** Results: [`results/exp-olf-001c/results.md`](results/exp-olf-001c/results.md).
+Config: [`configs/experiments/olfactory_baseline_per_target_alpha.yaml`](../../configs/experiments/olfactory_baseline_per_target_alpha.yaml),
+declared in commit `d0e6f97` before the run, with reporting rules fixed in advance.
+
+- **Change:** the only difference from EXP-OLF-001b is that each target gets
+  its own α (`alpha_per_target=True`). The α is chosen by leave-one-out
+  inside the training folds only.
+- **Outcome:** mean r is 0.371 [0.330, 0.407], against 0.380 [0.338, 0.416]
+  for a shared α. MSE is 35.1 [32.6, 37.8] against 35.2 [32.7, 37.9].
+- **Verdict, under the pre-stated rule:** no detectable difference, because
+  the confidence intervals overlap.
+- **Chosen α:** values range from 316 to 3,162 across targets, and no target
+  chose a value at either end of the grid. The noisier or less predictable
+  targets (INTENSITY, COLD, WARM) leaned towards stronger regularisation.
+- **Per-target accuracy:** no target's r improved. Several fell slightly, for
+  example GARLIC (0.502 → 0.468) and DECAYED (0.371 → 0.323). A plausible
+  reason, not tested: α is selected to minimise squared error rather than
+  correlation, and choosing 23 values from about 380 training molecules adds
+  selection noise.
+- **Conclusion:** the shared-α ridge from EXP-OLF-001 remains the reference
+  baseline.
+- **Caveat:** CI overlap is a conservative test. A paired bootstrap of the
+  difference on the same molecules would be more sensitive. It was not part
+  of the declared rule, so it has not been computed here.
