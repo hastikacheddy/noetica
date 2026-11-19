@@ -1,0 +1,63 @@
+# EXP-OLF-003 - combined Morgan fingerprints + RDKit descriptors (RQ1)
+#
+# Declared 2026-11-19, after EXP-OLF-001..002 results were seen
+# (commit c959185). Motivation: in EXP-OLF-002 the two inputs looked
+# complementary across targets (exploratory per-target comparison).
+#
+# Change: input = column-wise join of the EXP-OLF-001 fingerprints (2048
+# bits) and the EXP-OLF-002 descriptors (209 after dropping non-finite),
+# standardised jointly inside training folds, one shared ridge alpha on the
+# EXP-OLF-002 grid 10^-2 ... 10^6. Data, targets, split, seed and evaluation
+# are unchanged, so results are directly comparable with 001 and 002.
+#
+# Known limitation, accepted in advance: with one alpha, the 2048 fingerprint
+# columns outnumber the 209 descriptor columns ~10:1 in the penalty. No block
+# weighting is tuned here; that would be a separate, declared run.
+#
+# Reporting rules, fixed now:
+#   * compare mean r with BOTH EXP-OLF-001 (fingerprints) and EXP-OLF-002
+#     (descriptors); call it better than an input only if the mean-r CIs do
+#     not overlap; otherwise "no detectable difference";
+#   * report per-target r next to 001 and 002, flagged as exploratory;
+#   * report the chosen alpha and whether it sits at a grid edge.
+id: EXP-OLF-003
+experiment: exp-olf-003-combined-fingerprints-descriptors-to-perceptual
+output: experiments/olfactory/results/exp-olf-003
+seed: 20261119
+data:
+  manifest: datasets/manifests/keller2016-psychophysics.yaml
+  raw_root: datasets/raw
+  target_level: population_mean
+  concentration: high
+  exclude_replicates: true
+  scales_require_detection: true
+  descriptor_missing_as_zero: true
+  drop_molecules_never_detected: true
+  smiles_source: pubchem-pug-rest
+encoder:
+  name: combined                # Morgan bits and descriptors, side by side
+  parts:
+    - name: morgan
+      radius: 2
+      n_bits: 2048
+    - name: rdkit-descriptors
+      transform: signed_log1p
+split:
+  strategy: group_kfold
+  group_by: molecule
+  n_splits: 5
+  shuffle_groups: true
+models:
+  - name: mean-baseline
+  - name: ridge
+    alphas_logspace: {start: -2, stop: 6, num: 17}  # 10^-2 ... 10^6, half-decade steps
+evaluation:
+  primary_metric: mean_columnwise_pearson
+  secondary_metrics: [per_target_pearson, mse]
+  bootstrap:
+    n_boot: 1000
+    alpha: 0.05
+    resample_unit: molecule
+  noise_ceiling: replicate_population_mean_pearson
+tracking:
+  mlflow: false

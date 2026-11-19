@@ -170,3 +170,46 @@ def concatenate(
         feature_names=first.feature_names,
         space=first.space,
     )
+
+
+def hstack(
+    reps: Sequence[SensoryRepresentation], *, space: str | None = None
+) -> SensoryRepresentation:
+    """Join representations of the *same samples* column-wise.
+
+    All inputs must have identical ``sample_ids`` in the same order and the
+    same modality. Feature names are prefixed with each input's ``space`` so
+    columns stay traceable. Origin follows the same rule as
+    :func:`concatenate`: synthetic or predicted inputs taint the result, and
+    mixing measured with derived inputs yields ``DERIVED``.
+    """
+    if len(reps) < 2:
+        raise ValueError("hstack needs at least two representations")
+    first = reps[0]
+    for r in reps[1:]:
+        if r.sample_ids != first.sample_ids:
+            raise ValueError("hstack requires identical sample_ids in the same order")
+        if r.modality != first.modality:
+            raise ValueError("hstack requires a single modality")
+    origins = {r.origin for r in reps}
+    if DataOrigin.SYNTHETIC in origins:
+        origin = DataOrigin.SYNTHETIC
+    elif DataOrigin.PREDICTED in origins:
+        origin = DataOrigin.PREDICTED
+    elif len(origins) == 1:
+        origin = first.origin
+    else:
+        origin = DataOrigin.DERIVED
+    names: list[str] = []
+    for r in reps:
+        cols = r.feature_names or tuple(str(j) for j in range(r.n_features))
+        names.extend(f"{r.space}:{c}" for c in cols)
+    return SensoryRepresentation(
+        np.hstack([r.values for r in reps]),
+        modality=first.modality,
+        origin=origin,
+        sample_ids=first.sample_ids,
+        feature_names=names,
+        space=space or "+".join(r.space for r in reps),
+        metadata={"parts": {r.space: r.n_features for r in reps}},
+    )

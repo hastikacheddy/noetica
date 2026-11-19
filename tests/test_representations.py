@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from noetica.provenance import DataOrigin, Modality
-from noetica.representations import SensoryRepresentation, concatenate
+from noetica.representations import SensoryRepresentation, concatenate, hstack
 
 
 def _rep(
@@ -53,3 +53,23 @@ def test_concatenate_refuses_mixed_origin() -> None:
     mixed = concatenate([a, b], allow_mixed_origin=True)
     assert mixed.origin is DataOrigin.PREDICTED
     assert mixed.n_samples == 4
+
+
+def test_hstack_joins_columns_and_tracks_parts() -> None:
+    a = SensoryRepresentation(
+        np.ones((3, 2)), modality=Modality.MOLECULAR, origin=DataOrigin.DERIVED,
+        sample_ids=["x", "y", "z"], space="fp",
+    )  # fmt: skip
+    b = SensoryRepresentation(
+        np.zeros((3, 1)), modality=Modality.MOLECULAR, origin=DataOrigin.DERIVED,
+        sample_ids=["x", "y", "z"], feature_names=["MolWt"], space="desc",
+    )  # fmt: skip
+    j = hstack([a, b])
+    assert j.values.shape == (3, 3)
+    assert j.feature_names == ("fp:0", "fp:1", "desc:MolWt")
+    assert j.space == "fp+desc" and j.metadata["parts"] == {"fp": 2, "desc": 1}
+    assert j.origin is DataOrigin.DERIVED
+    with pytest.raises(ValueError):
+        hstack([a, b.select(["z", "y", "x"])])
+    with pytest.raises(ValueError):
+        hstack([a])

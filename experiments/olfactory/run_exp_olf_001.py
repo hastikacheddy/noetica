@@ -24,7 +24,7 @@ from noetica.decoders import MeanBaseline, RidgeDecoder
 from noetica.encoders import Encoder, MorganFingerprintEncoder, RDKitDescriptorEncoder
 from noetica.experiments.crossval import CVResult, evaluate, out_of_fold
 from noetica.provenance import DataOrigin, DatasetManifest, Modality, verify_files
-from noetica.representations import SensoryRepresentation
+from noetica.representations import SensoryRepresentation, hstack
 from noetica.reproducibility import RunRecord, set_global_seed
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +36,27 @@ def _fmt(t: tuple[float, float, float], digits: int = 3) -> str:
     if math.isnan(est):
         return "n/a"
     return f"{est:.{digits}f} [{lo:.{digits}f}, {hi:.{digits}f}]"
+
+
+def _encode(
+    enc: dict[str, Any], smiles: list[str], ids: list[str]
+) -> SensoryRepresentation:
+    """Build the input representation named in the config's ``encoder`` block."""
+    if enc["name"] == "combined":
+        parts = [_encode(p, smiles, ids) for p in enc["parts"]]
+        joined = hstack(parts)
+        joined.metadata["dropped"] = [
+            d for p in parts for d in p.metadata.get("dropped", [])
+        ]
+        return joined
+    encoder: Encoder[str]
+    if enc["name"] == "morgan":
+        encoder = MorganFingerprintEncoder(radius=enc["radius"], n_bits=enc["n_bits"])
+    elif enc["name"] == "rdkit-descriptors":
+        encoder = RDKitDescriptorEncoder(transform=enc.get("transform"))
+    else:
+        raise ValueError(f"unknown encoder {enc['name']!r}")
+    return encoder.transform(smiles, ids=ids)
 
 
 def main() -> int:
@@ -89,14 +110,7 @@ def main() -> int:
     smiles = pubchem.smiles_for(targets.index, cache)
     ids = [str(c) for c in targets.index]
     enc = cfg["encoder"]
-    encoder: Encoder[str]
-    if enc["name"] == "morgan":
-        encoder = MorganFingerprintEncoder(radius=enc["radius"], n_bits=enc["n_bits"])
-    elif enc["name"] == "rdkit-descriptors":
-        encoder = RDKitDescriptorEncoder(transform=enc.get("transform"))
-    else:
-        raise ValueError(f"unknown encoder {enc['name']!r}")
-    X = encoder.transform([smiles[c] for c in targets.index], ids=ids)
+    X = _encode(enc, [smiles[c] for c in targets.index], ids)
     Y = SensoryRepresentation(
         targets[list(keller2016.TARGETS)].to_numpy(),
         modality=Modality.OLFACTORY,
