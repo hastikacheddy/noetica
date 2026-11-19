@@ -134,3 +134,50 @@ declared in commit `753d6bb` before the run, with reporting rules fixed in advan
 - **Possible follow-up:** the two inputs look complementary. A combined
   fingerprint + descriptor input would be a natural next run, which would
   need a new declaration.
+
+## EXP-OLF-003 · Combined fingerprints + descriptors
+
+**Status: COMPLETE.** Results: [`results/exp-olf-003/results.md`](results/exp-olf-003/results.md).
+Config: [`configs/experiments/olfactory_combined.yaml`](../../configs/experiments/olfactory_combined.yaml),
+declared in commit `a7a3ba6` before the run, with reporting rules fixed in advance.
+
+- **Change:** the 2048 Morgan bits and the 209 RDKit descriptors are joined
+  column-wise (2257 features), standardised jointly inside training folds,
+  with one shared α on the grid 10⁻² … 10⁶. Data, split, seed and evaluation
+  are unchanged.
+- **Outcome:**
+
+  | Input | Mean Pearson r [95% CI] | MSE [95% CI] | α |
+  | --- | --- | --- | --- |
+  | Fingerprints (001) | 0.380 [0.338, 0.416] | 35.2 [32.7, 37.9] | 1000 |
+  | Descriptors (002) | 0.390 [0.355, 0.422] | 33.6 [31.3, 36.1] | 316 |
+  | Combined (003) | 0.411 [0.373, 0.445] | 33.8 [31.4, 36.2] | 1000 |
+
+- **Verdict, under the pre-stated rule:** no detectable difference against
+  either fingerprints or descriptors, because the mean-r CIs overlap both.
+  The combined input has the highest point estimate. The chosen α is inside
+  the grid.
+
+### Per-target observations (exploratory)
+
+- **No separated targets.** No target's CI separates from either single
+  input.
+- **Where combined wins.** The combined input has the highest r on 11 of 23
+  targets: pleasantness, familiarity, sweet, fruit, spices, burnt, acid,
+  musky, ammonia/urinous, grass and chemical.
+- **Fingerprint-favoured targets.** On targets that favoured fingerprints
+  (edible, bakery, grass), the combined input roughly matches the
+  fingerprints.
+- **Descriptor-favoured targets.** On targets that favoured descriptors, it
+  lands in between: intensity 0.273 (fingerprints 0.163, descriptors 0.358),
+  and likewise garlic, fish, decayed and wood. This fits the fingerprint
+  columns dominating the shared penalty, the limitation accepted in advance.
+  That reading is a hypothesis and has not been tested.
+
+### Note on the comparison method
+
+Every comparison in this series uses CI overlap, which is conservative. Point
+estimates rose from 0.380 to 0.390 to 0.411 without any of them meeting that
+bar. A paired bootstrap of the difference on the same molecules would be more
+sensitive. It would need its own declaration, and out-of-fold predictions
+would have to be saved, which the runner does not yet do.
