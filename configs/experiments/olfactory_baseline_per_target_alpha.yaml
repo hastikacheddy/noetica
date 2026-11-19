@@ -1,0 +1,54 @@
+# EXP-OLF-001c - follow-up to EXP-OLF-001b: one ridge alpha per target
+#
+# Declared 2026-11-19, AFTER EXP-OLF-001 and -001b results were seen
+# (commit 7b13d75). This is a post-hoc follow-up, not a pre-registered test.
+# Motivation: 001/001b chose a single alpha (1000) shared by all 23 targets;
+# targets differ in noise level, so they may prefer different regularisation.
+#
+# Only one thing changes from EXP-OLF-001b: alpha_per_target = true. Each
+# target's alpha is chosen by RidgeCV's leave-one-out criterion inside the
+# training folds only, so test molecules never influence the choice.
+#
+# Reporting rules, fixed now:
+#   * report mean r and per-target r with CIs next to EXP-OLF-001;
+#   * call it an improvement only if the mean-r CIs do not overlap;
+#     otherwise report "no detectable difference";
+#   * report how many targets chose an alpha at either grid edge (1 or 1e6).
+id: EXP-OLF-001c
+experiment: exp-olf-001c-molecular-to-perceptual-per-target-alpha
+output: experiments/olfactory/results/exp-olf-001c
+seed: 20261119
+data:
+  manifest: datasets/manifests/keller2016-psychophysics.yaml
+  raw_root: datasets/raw
+  target_level: population_mean
+  concentration: high
+  exclude_replicates: true
+  scales_require_detection: true
+  descriptor_missing_as_zero: true
+  drop_molecules_never_detected: true
+  smiles_source: pubchem-pug-rest
+encoder:
+  name: morgan
+  radius: 2
+  n_bits: 2048
+split:
+  strategy: group_kfold
+  group_by: molecule
+  n_splits: 5
+  shuffle_groups: true
+models:
+  - name: mean-baseline
+  - name: ridge
+    alphas_logspace: {start: 0, stop: 6, num: 13}   # 10^0 ... 10^6, half-decade steps
+    alpha_per_target: true                          # the only change from EXP-OLF-001b
+evaluation:
+  primary_metric: mean_columnwise_pearson
+  secondary_metrics: [per_target_pearson, mse]
+  bootstrap:
+    n_boot: 1000
+    alpha: 0.05
+    resample_unit: molecule
+  noise_ceiling: replicate_population_mean_pearson
+tracking:
+  mlflow: false

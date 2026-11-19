@@ -117,7 +117,10 @@ def main() -> int:
             else:
                 alphas = tuple(float(a) for a in m["alphas"])
             ridge_grid = alphas
-            factories[m["name"]] = lambda a=alphas: RidgeDecoder(alphas=a)
+            pta = bool(m.get("alpha_per_target", False))
+            factories[m["name"]] = lambda a=alphas, p=pta: RidgeDecoder(
+                alphas=a, alpha_per_target=p
+            )
         else:
             raise ValueError(f"unknown model {m['name']!r}")
 
@@ -141,6 +144,9 @@ def main() -> int:
     # 5. Record -----------------------------------------------------------
     out_dir.mkdir(parents=True, exist_ok=True)
     ridge = results["ridge"]
+    fa = np.asarray(ridge.fold_alphas)  # [fold, target]
+    shared = bool(np.all(fa == fa[:, :1]))
+    lo_edge, hi_edge = min(ridge_grid), max(ridge_grid)
     per_target = pd.DataFrame(
         {
             "ridge_r": {t: v[0] for t, v in ridge.per_target_r.items()},
@@ -148,6 +154,16 @@ def main() -> int:
             "ridge_r_ci_high": {t: v[2] for t, v in ridge.per_target_r.items()},
         }
     ).join(ceiling.rename(columns={"pearson_r": "retest_r", "n_pairs": "retest_pairs"}))
+    if not shared:
+        per_target["ridge_alpha_median"] = pd.Series(
+            np.median(fa, axis=0), index=list(keller2016.TARGETS)
+        )
+        per_target["ridge_alpha_min"] = pd.Series(
+            fa.min(axis=0), index=list(keller2016.TARGETS)
+        )
+        per_target["ridge_alpha_max"] = pd.Series(
+            fa.max(axis=0), index=list(keller2016.TARGETS)
+        )
     per_target.index.name = "target"
     per_target.loc[list(keller2016.TARGETS)].to_csv(
         out_dir / "per_target.csv", float_format="%.4f"
@@ -163,7 +179,7 @@ def main() -> int:
     record.metrics = metrics
     record.notes = (
         f"manifest sha256 verified; smiles cache {cache.relative_to(ROOT)}; "
-        f"ridge fold alphas {ridge.fold_alphas}"
+        f"ridge fold alphas {fa[:, 0].tolist() if shared else fa.tolist()}"
     )
     record.save(out_dir / "run_record.json")
 
@@ -177,9 +193,15 @@ def main() -> int:
         f"- Uncommitted changes at run time: {'YES' if record.git_dirty else 'no'}",
         f"- Molecules: {Y.n_samples} (high concentration, replicates excluded); "
         f"targets: {Y.n_features}",
-        f"- Ridge alpha grid: {min(ridge_grid):g} … {max(ridge_grid):g} "
-        f"({len(ridge_grid)} values); chosen per fold: {ridge.fold_alphas}"
-        + (" — **at grid edge**" if max(ridge.fold_alphas) >= max(ridge_grid) else ""),
+        f"- Ridge alpha grid: {lo_edge:g} … {hi_edge:g} ({len(ridge_grid)} values); "
+        + (
+            f"chosen per fold: {fa[:, 0].tolist()}"
+            + (" — **at grid edge**" if fa.max() >= hi_edge else "")
+            if shared
+            else "chosen per target and fold; targets with an edge alpha in any "
+            f"fold: {int(((fa <= lo_edge) | (fa >= hi_edge)).any(axis=0).sum())}"
+            f"/{fa.shape[1]}"
+        ),
         "",
         "| Model | Mean Pearson r across targets [95% CI] | MSE [95% CI] |",
         "| --- | --- | --- |",
@@ -193,13 +215,19 @@ def main() -> int:
         f"(from {int(ceiling['n_pairs'].max())} replicate stimulus pairs, "
         "both concentrations)",
         "",
-        "| Target | Ridge r [95% CI] | Test-retest r |",
-        "| --- | --- | --- |",
+        "| Target | Ridge r [95% CI] | Test-retest r |"
+        + ("" if shared else " Ridge alpha median (min-max over folds) |"),
+        "| --- | --- | --- |" + ("" if shared else " --- |"),
     ]
-    for t in keller2016.TARGETS:
+    for j, t in enumerate(keller2016.TARGETS):
+        alpha_cell = (
+            ""
+            if shared
+            else f" {np.median(fa[:, j]):g} ({fa[:, j].min():g}-{fa[:, j].max():g}) |"
+        )
         lines.append(
             f"| {t} | {_fmt(ridge.per_target_r[t])} "
-            f"| {ceiling.loc[t, 'pearson_r']:.3f} |"
+            f"| {ceiling.loc[t, 'pearson_r']:.3f} |" + alpha_cell
         )
     (out_dir / "results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
