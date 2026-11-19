@@ -1,0 +1,50 @@
+# EXP-OLF-001b - follow-up to EXP-OLF-001: widened ridge regularisation grid
+#
+# Declared 2026-11-19, AFTER EXP-OLF-001 results were seen (commit 2464571).
+# This is a post-hoc follow-up, not a pre-registered test. Motivation: in
+# EXP-OLF-001 every fold chose alpha = 1000, the largest value in the grid.
+#
+# Only one thing changes from EXP-OLF-001: the alpha grid (and therefore the
+# experiment id and output directory). Data, targets, split, seed, encoder
+# and evaluation are identical, so the two results can be compared directly.
+#
+# Decision rule, fixed now: if the chosen alpha again sits at the grid edge
+# (1e6), report that the optimum is still unbracketed and do not widen again
+# without a new declared run.
+id: EXP-OLF-001b
+experiment: exp-olf-001b-molecular-to-perceptual-wide-alpha
+output: experiments/olfactory/results/exp-olf-001b
+seed: 20261119
+data:
+  manifest: datasets/manifests/keller2016-psychophysics.yaml
+  raw_root: datasets/raw
+  target_level: population_mean
+  concentration: high
+  exclude_replicates: true
+  scales_require_detection: true
+  descriptor_missing_as_zero: true
+  drop_molecules_never_detected: true
+  smiles_source: pubchem-pug-rest
+encoder:
+  name: morgan
+  radius: 2
+  n_bits: 2048
+split:
+  strategy: group_kfold
+  group_by: molecule
+  n_splits: 5
+  shuffle_groups: true
+models:
+  - name: mean-baseline
+  - name: ridge
+    alphas_logspace: {start: 0, stop: 6, num: 13}   # 10^0 ... 10^6, half-decade steps
+evaluation:
+  primary_metric: mean_columnwise_pearson
+  secondary_metrics: [per_target_pearson, mse]
+  bootstrap:
+    n_boot: 1000
+    alpha: 0.05
+    resample_unit: molecule
+  noise_ceiling: replicate_population_mean_pearson
+tracking:
+  mlflow: false
