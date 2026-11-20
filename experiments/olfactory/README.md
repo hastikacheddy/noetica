@@ -181,3 +181,81 @@ estimates rose from 0.380 to 0.390 to 0.411 without any of them meeting that
 bar. A paired bootstrap of the difference on the same molecules would be more
 sensitive. It would need its own declaration, and out-of-fold predictions
 would have to be saved, which the runner does not yet do.
+
+## ANA-OLF-001 · Paired bootstrap comparison of the inputs
+
+**Status: COMPLETE (post-hoc analysis).** Results: [`results/ana-olf-001/results.md`](results/ana-olf-001/results.md).
+Config: [`configs/analyses/ana_olf_001_paired.yaml`](../../configs/analyses/ana_olf_001_paired.yaml).
+Declared in commit `0c1bd52` before the run, after the 001–003 results had
+been seen. Script: [`analysis_paired.py`](analysis_paired.py).
+
+### Method
+
+- **Source of predictions.** The analysis recomputes the out-of-fold ridge
+  predictions of EXP-OLF-001 (fingerprints), -002 (descriptors) and -003
+  (combined) from their committed configs. It refuses to continue unless the
+  recomputed metrics exactly equal each committed `run_record.json`, and all
+  three passed.
+- **Bootstrap.** A paired percentile bootstrap over molecules (5000
+  replicates) scores both inputs on the same resampled molecules.
+- **Decision rule.** Three comparisons, so a difference counts as detected
+  only if the Bonferroni-adjusted 98.33% CI excludes 0.
+
+### Result (primary metric: mean Pearson r across 23 targets)
+
+| Comparison | Δ mean r | 98.33% CI (adjusted) | Verdict |
+| --- | --- | --- | --- |
+| descriptors − fingerprints | +0.011 | [−0.021, +0.045] | not detected |
+| combined − fingerprints | +0.031 | [+0.020, +0.042] | **combined better** |
+| combined − descriptors | +0.020 | [−0.006, +0.044] | not detected |
+
+MSE, the secondary metric, gives the same verdicts. For combined −
+fingerprints, Δ MSE is −1.42 [−2.12, −0.74].
+
+### Interpretation
+
+- **Fingerprints vs combined.** Adding descriptors to fingerprints gives a
+  small but consistent gain (about +0.03 in mean r). In none of the 5000
+  replicates did the combined input fail to beat fingerprints alone. The
+  CI-overlap check used in EXP-OLF-003 could not detect this gain.
+- **Descriptors vs combined.** The combined input cannot be distinguished
+  from descriptors alone.
+- **Descriptors vs fingerprints.** Descriptors alone cannot be distinguished
+  from fingerprints on average. Per target they differ in both directions,
+  and the differences largely cancel.
+- **Earlier verdicts.** The CI-overlap verdicts reported for EXP-OLF-002 and
+  -003 stand as declared. This analysis adds a more sensitive, post-hoc
+  comparison. It does not replace them.
+
+### Exploratory per-target pattern
+
+These are 95% CIs with no correction across 69 comparisons, so about 3 would
+be expected to exclude 0 by chance.
+
+- **Descriptors vs fingerprints.** Descriptors are better for intensity,
+  fish, garlic, warm, decayed and wood. Fingerprints are better for edible,
+  bakery, sweet and grass.
+- **Combined vs fingerprints.** The combined input never does detectably
+  worse than fingerprints on any target, and is better on 14 of 23.
+- **Combined vs descriptors.** The combined input is worse than descriptors
+  for intensity and better for edible, bakery, sweet, fruit, spices, acid and
+  grass.
+
+### Limitations
+
+1. **Post-hoc design.** EXP-OLF-003 was itself motivated by EXP-OLF-002's
+   per-target pattern.
+2. **Fixed predictions.** The bootstrap treats the out-of-fold predictions as
+   fixed. It captures uncertainty from which molecules are sampled, not from
+   refitting with other fold assignments or training sets, so the CIs are
+   conditional on this dataset and these folds.
+3. **One dataset.** All results come from one dataset (Keller & Vosshall,
+   2016), with population-mean targets only.
+4. **Run history.**
+   - The first run, from the declaration commit, wrote all outputs and then
+     crashed while echoing the report to the Windows console.
+   - That was fixed without changing the method, and the analysis was re-run.
+     The committed history was then reworded (commit messages only, identical
+     trees), and the analysis was run once more from `e622188`.
+   - All three runs produced identical numbers. The committed outputs come
+     from the run at `e622188`.

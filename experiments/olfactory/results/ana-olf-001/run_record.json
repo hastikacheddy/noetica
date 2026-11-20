@@ -1,0 +1,64 @@
+{
+  "config": {
+    "experiment": "ana-olf-001-paired-bootstrap-input-comparison",
+    "family_alpha": 0.05,
+    "id": "ANA-OLF-001",
+    "inputs": {
+      "combined": {
+        "config": "configs/experiments/olfactory_combined.yaml",
+        "results": "experiments/olfactory/results/exp-olf-003"
+      },
+      "descriptors": {
+        "config": "configs/experiments/olfactory_descriptors.yaml",
+        "results": "experiments/olfactory/results/exp-olf-002"
+      },
+      "fingerprints": {
+        "config": "configs/experiments/olfactory_baseline.yaml",
+        "results": "experiments/olfactory/results/exp-olf-001"
+      }
+    },
+    "model": "ridge",
+    "n_boot": 5000,
+    "output": "experiments/olfactory/results/ana-olf-001",
+    "pairs": [
+      [
+        "descriptors",
+        "fingerprints"
+      ],
+      [
+        "combined",
+        "fingerprints"
+      ],
+      [
+        "combined",
+        "descriptors"
+      ]
+    ],
+    "seed": 20261119
+  },
+  "config_hash": "f834233ccbf41a54",
+  "experiment": "ana-olf-001-paired-bootstrap-input-comparison",
+  "git_commit": "e6221880cb89d9e05f96f0cf64f6d2cff8607726",
+  "git_dirty": false,
+  "metrics": {
+    "combined_minus_descriptors_mean_r": 0.020322189967499016,
+    "combined_minus_descriptors_mse": 0.11366346182458642,
+    "combined_minus_fingerprints_mean_r": 0.03092207168031441,
+    "combined_minus_fingerprints_mse": -1.420200571012515,
+    "descriptors_minus_fingerprints_mean_r": 0.010599881712815395,
+    "descriptors_minus_fingerprints_mse": -1.5338640328371014
+  },
+  "notes": "verified inputs: fingerprints=exp-olf-001-molecular-to-perceptual-baseline @ 798a733; descriptors=exp-olf-002-rdkit-descriptors-to-perceptual @ 753d6bb; combined=exp-olf-003-combined-fingerprints-descriptors-to-perceptual @ a7a3ba6",
+  "packages": {
+    "noetica": "0.1.0.dev0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "rdkit": "2026.9.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "seed": 20261119,
+  "started_at": "2026-11-20T04:04:16+00:00"
+}
