@@ -1,5 +1,9 @@
 # Olfactory experiments
 
+> Commit hashes cited below and in the run records predate a metadata-only
+> history rewrite on 2026-11-20. See [docs/commit-hash-map.md](../../docs/commit-hash-map.md)
+> for the current equivalents. The trees are byte-identical.
+
 ## EXP-OLF-001 · Molecular → perceptual baseline (RQ1)
 
 **Status: COMPLETE (baseline).** Results: [`results/exp-olf-001/results.md`](results/exp-olf-001/results.md),
