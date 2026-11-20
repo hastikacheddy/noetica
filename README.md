@@ -17,9 +17,10 @@
 
 > **Status and scope.** NOETICA is an *exploratory* research initiative. It is
 > **not** a working neural communication technology, it controls no devices,
-> and it contains **no stimulation protocols**. No experimental results have
-> been produced yet; nothing in this repository should be read as a claim that
-> sensory experience can currently be transmitted or reconstructed.
+> and it contains **no stimulation protocols**. Its only results so far are
+> computational baselines that predict *reported odour ratings* from molecular
+> structure (see below). Nothing in this repository should be read as a claim
+> that sensory experience can currently be transmitted or reconstructed.
 
 ## The question
 
@@ -37,6 +38,43 @@ Intracortical microstimulation has evoked localised tactile percepts in a
 participant with implanted arrays, under clinical-trial oversight ([Flesher et al., 2016](https://doi.org/10.1126/scitranslmed.aaf8083)).
 Whether these fragments compose into a general theory of sensory
 representation is an open problem — and the subject of this programme.
+
+## First results: predicting odour perception from molecular structure
+
+The first experiments (RQ1) predict population-average human odour ratings
+for 480 molecules from the
+[Keller & Vosshall (2016)](https://doi.org/10.1186/s12868-016-0287-2)
+psychophysics dataset. The targets are intensity, pleasantness, familiarity
+and 20 descriptors. Each model is scored on molecules it never saw in
+training, using 5-fold cross-validation grouped by molecule. Every experiment
+was declared in a committed config before it was run. The figures below are
+drawn directly from the committed result files by
+[`scripts/make_figures.py`](scripts/make_figures.py).
+
+![Mean held-out Pearson r with 95% CIs for ridge regression on Morgan fingerprints (0.380), RDKit descriptors (0.390) and both combined (0.411), against a rough test–retest ceiling of 0.62](papers/figures/model_comparison.png)
+
+Ridge regression reaches a mean r of about 0.38–0.41. The overall test–retest
+ceiling is about 0.62, but it is rough, and on four individual targets the
+models already exceed their own ceiling estimates. Judged by separate 95% CIs,
+the three inputs cannot be told apart.
+
+![Paired bootstrap differences in mean r: combined minus fingerprints +0.031 with its adjusted CI excluding zero; the other two comparisons include zero](papers/figures/paired_differences.png)
+
+A paired bootstrap over the same molecules is more sensitive than comparing
+separate CIs. It shows a small but consistent gain from adding descriptors to
+fingerprints: +0.031, Bonferroni-adjusted CI [+0.020, +0.042]. This analysis
+(ANA-OLF-001) is post-hoc and is reported as such.
+
+![Per-target Pearson r for each input across 23 odour targets, with test–retest markers](papers/figures/per_target.png)
+
+Per target, fingerprints and descriptors are good at different things.
+Descriptors help most on intensity and on sulfur-related qualities (garlic,
+fish, decayed). Fingerprints help most on edible, bakery, sweet and grass.
+
+**Limitations.** These results come from one dataset and predict
+population-average ratings only. The noise ceiling is rough. All models are
+linear baselines. Details, limitations and every run record:
+[`experiments/olfactory/README.md`](experiments/olfactory/README.md).
 
 ## Research programme
 
