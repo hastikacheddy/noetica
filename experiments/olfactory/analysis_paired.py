@@ -52,6 +52,8 @@ def main() -> int:
     )
     ap.add_argument("--out", type=Path, default=None, help="override output dir")
     args = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252
+        sys.stdout.reconfigure(encoding="utf-8")
 
     cfg: dict[str, Any] = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     seed, n_boot = int(cfg["seed"]), int(cfg["n_boot"])
