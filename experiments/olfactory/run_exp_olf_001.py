@@ -12,12 +12,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
 import yaml
+from numpy.typing import NDArray
 
 from noetica.data import keller2016, pubchem
 from noetica.decoders import MeanBaseline, RidgeDecoder
@@ -59,33 +61,28 @@ def _encode(
     return encoder.transform(smiles, ids=ids)
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument(
-        "--config",
-        type=Path,
-        default=ROOT / "configs/experiments/olfactory_baseline.yaml",
-    )
-    ap.add_argument("--n-boot", type=int, default=None, help="override for smoke tests")
-    ap.add_argument(
-        "--out", type=Path, default=None, help="override output dir (verification)"
-    )
-    args = ap.parse_args()
+@dataclass
+class Pipeline:
+    """Everything a run computes before anything is written to disk."""
 
-    cfg: dict[str, Any] = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    X: SensoryRepresentation
+    Y: SensoryRepresentation
+    oof: dict[str, NDArray[np.float64]]
+    results: dict[str, CVResult]
+    ceiling: pd.DataFrame
+    ridge_grid: tuple[float, ...]
+    cache: Path
+
+
+def run_pipeline(cfg: dict[str, Any], n_boot: int) -> Pipeline:
+    """Provenance gate, targets, encoding and grouped cross-validation.
+
+    Deterministic given ``cfg``: reused by analyses that need the
+    out-of-fold predictions of an earlier experiment.
+    """
     seed = int(cfg["seed"])
     set_global_seed(seed)
     boot = cfg["evaluation"]["bootstrap"]
-    n_boot = args.n_boot or int(boot["n_boot"])
-    out_dir = args.out or ROOT / cfg.get("output", DEFAULT_OUT)
-    title = cfg.get("id", "EXP-OLF-001")
-    # Captured before any output is written, so git state reflects the code run.
-    record = RunRecord(
-        experiment=cfg["experiment"], seed=seed, config={**cfg, "n_boot_used": n_boot}
-    )
-    if record.git_dirty:
-        print("WARNING: uncommitted changes - this run is not tied to a commit")
-
     # 1. Provenance gate --------------------------------------------------
     manifest = DatasetManifest.from_yaml(ROOT / cfg["data"]["manifest"])
     errors = manifest.validate()
@@ -144,6 +141,7 @@ def main() -> int:
             raise ValueError(f"unknown model {m['name']!r}")
 
     results: dict[str, CVResult] = {}
+    oofs: dict[str, NDArray[np.float64]] = {}
     for name, make in factories.items():
         oof, alphas = out_of_fold(
             make, X, Y, n_splits=cfg["split"]["n_splits"], seed=seed
@@ -159,6 +157,55 @@ def main() -> int:
             fold_alphas=alphas,
             correlations=not isinstance(make(), MeanBaseline),
         )
+        oofs[name] = oof
+    return Pipeline(X, Y, oofs, results, ceiling, ridge_grid, cache)
+
+
+def summary_metrics(p: Pipeline) -> dict[str, float]:
+    """The metrics dictionary stored in ``run_record.json``."""
+    metrics: dict[str, float] = {"n_molecules": float(p.Y.n_samples)}
+    for name, r in p.results.items():
+        for label, triple in (("mean_r", r.mean_r), ("mse", r.mse)):
+            for suffix, v in zip(("", "_ci_low", "_ci_high"), triple, strict=True):
+                metrics[f"{name}_{label}{suffix}"] = float(v)
+    metrics["retest_mean_r"] = float(p.ceiling["pearson_r"].mean())
+    return metrics
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "--config",
+        type=Path,
+        default=ROOT / "configs/experiments/olfactory_baseline.yaml",
+    )
+    ap.add_argument("--n-boot", type=int, default=None, help="override for smoke tests")
+    ap.add_argument(
+        "--out", type=Path, default=None, help="override output dir (verification)"
+    )
+    args = ap.parse_args()
+
+    cfg: dict[str, Any] = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    seed = int(cfg["seed"])
+    n_boot = args.n_boot or int(cfg["evaluation"]["bootstrap"]["n_boot"])
+    out_dir = args.out or ROOT / cfg.get("output", DEFAULT_OUT)
+    title = cfg.get("id", "EXP-OLF-001")
+    # Captured before any output is written, so git state reflects the code run.
+    record = RunRecord(
+        experiment=cfg["experiment"], seed=seed, config={**cfg, "n_boot_used": n_boot}
+    )
+    if record.git_dirty:
+        print("WARNING: uncommitted changes - this run is not tied to a commit")
+
+    p = run_pipeline(cfg, n_boot)
+    X, Y, results, ceiling, ridge_grid, cache = (
+        p.X,
+        p.Y,
+        p.results,
+        p.ceiling,
+        p.ridge_grid,
+        p.cache,
+    )
 
     # 5. Record -----------------------------------------------------------
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -188,12 +235,7 @@ def main() -> int:
         out_dir / "per_target.csv", float_format="%.4f"
     )
 
-    metrics: dict[str, float] = {"n_molecules": float(Y.n_samples)}
-    for name, r in results.items():
-        for label, triple in (("mean_r", r.mean_r), ("mse", r.mse)):
-            for suffix, v in zip(("", "_ci_low", "_ci_high"), triple, strict=True):
-                metrics[f"{name}_{label}{suffix}"] = float(v)
-    metrics["retest_mean_r"] = float(ceiling["pearson_r"].mean())
+    metrics = summary_metrics(p)
 
     record.metrics = metrics
     record.notes = (

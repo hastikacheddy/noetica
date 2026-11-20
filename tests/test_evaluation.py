@@ -48,3 +48,23 @@ def test_bootstrap_ci_brackets_estimate(rng: np.random.Generator) -> None:
     est, lo, hi = bootstrap_ci(mse, y, p, n_boot=300, seed=1)
     assert lo <= est <= hi
     assert bootstrap_ci(mse, y, p, n_boot=300, seed=1) == (est, lo, hi)
+
+
+def test_paired_bootstrap_detects_consistent_gain(rng: np.random.Generator) -> None:
+    from noetica.evaluation import paired_bootstrap_diff
+
+    y = rng.normal(size=(300, 3))
+    noise = rng.normal(size=y.shape)
+    better = y + 0.8 * noise  # shares its noise with `worse`, plus less of it
+    worse = y + 1.0 * noise
+    out = paired_bootstrap_diff(
+        mean_columnwise_correlation, y, better, worse, n_boot=500,
+        alphas=(0.05, 0.05 / 3), seed=0,
+    )  # fmt: skip
+    assert out["diff"] > 0 and out["ci95_low"] > 0
+    assert out["ci98.33_low"] <= out["ci95_low"]
+    assert out["frac_le_zero"] == 0.0
+    same = paired_bootstrap_diff(mse, y, worse, worse, n_boot=50, seed=0)
+    assert same["diff"] == 0.0 and same["frac_le_zero"] == 1.0
+    with pytest.raises(ValueError):
+        paired_bootstrap_diff(mse, y, worse[:10], worse, n_boot=5, seed=0)

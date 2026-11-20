@@ -1,0 +1,54 @@
+# ANA-OLF-001 - paired bootstrap comparison of EXP-OLF-001, -002 and -003
+#
+# Declared 2026-11-20, AFTER the results of EXP-OLF-001, -002 and -003 were
+# seen (commit 708e9ef). This is a post-hoc analysis, not a pre-registered
+# test, and it is reported as such.
+#
+# Motivation: each experiment was judged by whether two separate 95% CIs
+# overlap, which is conservative. Point estimates rose 0.380 -> 0.390 ->
+# 0.411 without any comparison meeting that bar. A paired bootstrap scores
+# both inputs on the same resampled molecules, so molecule-sampling noise
+# shared by both cancels.
+#
+# The CI-overlap verdicts already reported for EXP-OLF-002 and -003 stand
+# unchanged. This analysis adds information; it does not overturn them.
+#
+# Method, fixed now:
+#   * recompute the out-of-fold predictions of each experiment from its
+#     committed config; ABORT unless the recomputed metrics exactly equal the
+#     committed run_record.json metrics, and unless all three share identical
+#     targets (same molecules, same order, same values);
+#   * ridge models only (the mean baseline is constant per fold);
+#   * paired percentile bootstrap over molecules (i.i.d. rows), 5000
+#     replicates, seed below; the same resample indices for both inputs.
+#
+# Decision rule, fixed now:
+#   * primary metric: mean column-wise Pearson r across the 23 targets;
+#   * three comparisons, so a difference counts as detected only if the
+#     Bonferroni-adjusted CI (alpha 0.05/3, i.e. 98.33%) excludes 0;
+#   * also report the unadjusted 95% CI and frac_le_zero (share of replicates
+#     in which the first input did not beat the second);
+#   * MSE is reported the same way as a secondary metric (lower is better);
+#   * per-target paired differences in r are exploratory (95% CI, no
+#     correction) and carry no verdict.
+id: ANA-OLF-001
+experiment: ana-olf-001-paired-bootstrap-input-comparison
+output: experiments/olfactory/results/ana-olf-001
+seed: 20261119
+n_boot: 5000
+family_alpha: 0.05
+inputs:
+  fingerprints:
+    config: configs/experiments/olfactory_baseline.yaml
+    results: experiments/olfactory/results/exp-olf-001
+  descriptors:
+    config: configs/experiments/olfactory_descriptors.yaml
+    results: experiments/olfactory/results/exp-olf-002
+  combined:
+    config: configs/experiments/olfactory_combined.yaml
+    results: experiments/olfactory/results/exp-olf-003
+model: ridge
+pairs:   # [a, b]: difference reported as metric(a) - metric(b)
+  - [descriptors, fingerprints]
+  - [combined, fingerprints]
+  - [combined, descriptors]

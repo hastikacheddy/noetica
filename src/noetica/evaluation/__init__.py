@@ -1,6 +1,11 @@
 """Leakage-safe splitting and uncertainty-aware metrics."""
 
-from noetica.evaluation.metrics import bootstrap_ci, mean_columnwise_correlation, mse
+from noetica.evaluation.metrics import (
+    bootstrap_ci,
+    mean_columnwise_correlation,
+    mse,
+    paired_bootstrap_diff,
+)
 from noetica.evaluation.splits import (
     LeakageError,
     assert_disjoint,
@@ -16,4 +21,5 @@ __all__ = [
     "group_train_test_split",
     "mean_columnwise_correlation",
     "mse",
+    "paired_bootstrap_diff",
 ]

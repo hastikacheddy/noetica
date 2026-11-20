@@ -73,3 +73,48 @@ def bootstrap_ci(
     stats = stats[np.isfinite(stats)]
     lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])
     return metric(t, p), float(lo), float(hi)
+
+
+def paired_bootstrap_diff(
+    metric: Metric,
+    y_true: NDArray[np.float64],
+    pred_a: NDArray[np.float64],
+    pred_b: NDArray[np.float64],
+    *,
+    n_boot: int = 5000,
+    alphas: tuple[float, ...] = (0.05,),
+    seed: int,
+) -> dict[str, float]:
+    """Paired percentile bootstrap of ``metric(a) - metric(b)`` over rows.
+
+    Both models are scored on the *same* resampled rows in every replicate,
+    so variation shared by the two models (which molecules happen to be
+    drawn) cancels. This is more sensitive than checking whether two
+    separate CIs overlap.
+
+    Returns the observed difference, a CI for each level in ``alphas`` (keys
+    ``ci{level}_low`` / ``ci{level}_high``, level as a percentage), and
+    ``frac_le_zero``: the fraction of replicates in which ``a`` did not beat
+    ``b``. Rows are assumed i.i.d.
+    """
+    t, a, b = _2d(y_true), _2d(pred_a), _2d(pred_b)
+    if not (t.shape == a.shape == b.shape):
+        raise ValueError(f"shape mismatch {t.shape}, {a.shape}, {b.shape}")
+    rng = np.random.default_rng(seed)
+    n = t.shape[0]
+    diffs = np.empty(n_boot)
+    for i in range(n_boot):
+        idx = rng.integers(0, n, n)
+        diffs[i] = metric(t[idx], a[idx]) - metric(t[idx], b[idx])
+    diffs = diffs[np.isfinite(diffs)]
+    out = {
+        "diff": metric(t, a) - metric(t, b),
+        "frac_le_zero": float(np.mean(diffs <= 0)),
+        "n_boot_finite": float(diffs.size),
+    }
+    for al in alphas:
+        lo, hi = np.quantile(diffs, [al / 2, 1 - al / 2])
+        key = f"{100 * (1 - al):.4g}"
+        out[f"ci{key}_low"] = float(lo)
+        out[f"ci{key}_high"] = float(hi)
+    return out
